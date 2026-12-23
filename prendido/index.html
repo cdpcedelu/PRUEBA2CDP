@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-22 23:55 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 00:05 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
@@ -339,21 +339,21 @@ const grillas={"ar.urbana":{"b":[[[1,2,3,4,5],360,540,"De Acá en Más"],[[1,2,3
 const hoy=c=>{const g=grillas[c.id],n=ahoraAR();return g&&(!g.desde||n.fecha>=g.desde)&&(!g.hasta||n.fecha<=g.hasta)?g.b.filter(b=>b[0].includes(n.dia)).map(b=>b.slice(1)).sort((x,y)=>x[0]-y[0]):[]};
 const prog=c=>{const m=ahoraAR().min;return hoy(c).find(p=>p[0]<=m&&m<p[1])};
 const orden=['ar.luzu','ar.olga','ar.urbana','ar.lacasa','ar.azz','ar.blender','ar.gelatina','ar.conVos','ar.mitre','ar.cadena3','ar.la100','ar.futurock','ar.tn','ar.c5n','ar.a24','ar.lnmas','ar.cronica','ar.telefe','ar.america','ar.tvpublica','ar.elonce'];
-const tipo={streaming:'Streaming',radio:'Radio',news:'Noticias',economy:'Noticias',broadcast:'TV',regional:'TV',sports:'TV'};
+const tipo={streaming:'Streaming',radio:'Radio',news:'Noticias',economy:'Noticias',broadcast:'TV',regional:'TV',sports:'TV'},fondo=['ar.senado','ar.diputados'],tipoDe=c=>fondo.includes(c.id)?'TV':tipo[c.category];
 let canales=[],radios=null,vista='ahora',antes='ahora',abierto=null,filtro='Todos',n=innerWidth<=600?2:4,sel=0,audio=0,tv=[null,null,null,null],fav=[],favR=[],radio=null,estadoR='',ciudad=null,lugar='';
 try{const s=JSON.parse(localStorage.prendidoReal||'{}');if(Array.isArray(s.fav))fav=s.fav;if(Array.isArray(s.favR))favR=s.favR;if(Array.isArray(s.tv))tv=[0,1,2,3].map(i=>s.tv[i]||null)}catch(e){}
 const guarda=()=>{try{localStorage.prendidoReal=JSON.stringify({fav,favR,tv})}catch(e){}};
 const C=id=>canales.find(c=>c.id===id);
 const mini=c=>`<img class="mini" loading="lazy" alt="" src="https://i.ytimg.com/vi/${c.v}/mqdefault${c.vivo?'_live':''}.jpg">`;
-const desc=c=>{const p=prog(c);return c.vivo?p?p[2]:'En vivo ahora':'Fuera del aire'};
+const desc=c=>{const p=prog(c);return c.vivo?p?p[2]:'En vivo ahora':c.id==='ar.senado'?'Transmite cuando hay sesión':'Fuera del aire'};
 const cor=(k,si,nom)=>`<button class="cor" data-h="${esc(k)}" aria-pressed="${si}" aria-label="${si?'Quitar de favoritos':'Guardar en favoritos'}: ${esc(nom)}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg></button>`;
 const filaC=c=>`<li class="radio" style="--c:${c.c}"><button class="ir ${c.vivo?'on':''}" data-c="${c.id}">${mini(c)}<span><b>${esc(c.n)}</b><i>${esc(desc(c))}</i></span><em>${c.vivo?'En vivo':c.t}</em></button>${cor(c.id,fav.includes(c.id),c.n)}</li>`;
 
 // ---------- vivos ----------
 async function vivos(){
  try{const r=await fetch('https://raw.githubusercontent.com/simpleproducts/live-channels/main/docs/countries/AR.json',{cache:'no-cache'});if(!r.ok)throw 0;const d=await r.json();
-  const l=d.channels.filter(c=>tipo[c.category]&&/^[\w-]{11}$/.test(c.youtubeVideoId||'')&&c.embeddable!==false).map((c,i)=>({id:c.id,n:c.name,t:tipo[c.category],v:c.youtubeVideoId,ch:c.youtubeChannelId,vivo:!!c.live,c:PAL[i%PAL.length]}));
-  const k=c=>{const i=orden.indexOf(c.id);return i<0?99:i};l.sort((a,b)=>k(a)-k(b));const antesV=new Map(canales.map(c=>[c.id,c.vivo]));canales=l;const nuevos=l.filter(c=>c.vivo&&antesV.get(c.id)===false&&fav.includes(c.id));
+  const l=d.channels.filter(c=>tipoDe(c)&&/^[\w-]{11}$/.test(c.youtubeVideoId||'')&&c.embeddable!==false).map((c,i)=>({id:c.id,n:c.name,t:tipoDe(c),v:c.youtubeVideoId,ch:c.youtubeChannelId,vivo:!!c.live,c:PAL[i%PAL.length]}));
+  const k=c=>{const i=orden.indexOf(c.id);return fondo.includes(c.id)?200+fondo.indexOf(c.id):i<0?99:i};l.sort((a,b)=>k(a)-k(b));const antesV=new Map(canales.map(c=>[c.id,c.vivo]));canales=l;const nuevos=l.filter(c=>c.vivo&&antesV.get(c.id)===false&&fav.includes(c.id));
   $('aviso').textContent=`${l.filter(c=>c.vivo).length} señales en vivo. El estado se actualiza cada hora, así que alguna puede haber cortado.`;
   if(!tv.some(Boolean))l.filter(c=>c.vivo).slice(0,4).forEach((c,i)=>tv[i]=c.id);
   if(aju.avisos&&nuevos.length)avisa(nuevos);if(vista!=='canal'&&vista!=='multi'&&vista!=='clima')pinta();else if(vista==='multi'&&!slots.some(x=>x.o))multi();
@@ -438,7 +438,7 @@ function barraR(){const x=radio;$('suena').hidden=!x;document.body.classList.tog
 // ---------- vistas ----------
 function lista(){const F=vista==='fav',k=llano($('q').value);$('chips').hidden=F;
  $('chips').innerHTML=['Todos','Streaming','Radio','Noticias','TV'].map(x=>`<button data-f="${x}" aria-pressed="${x===filtro}">${x}</button>`).join('');
- const l=canales.filter(c=>(F?fav.includes(c.id):filtro==='Todos'||c.t===filtro)&&(!k||llano(c.n+' '+desc(c)).includes(k))).sort((a,b)=>b.vivo-a.vivo),r=F?favR.filter(x=>!k||llano(x.n).includes(k)):[];
+ const l=canales.filter(c=>(F?fav.includes(c.id):filtro==='Todos'||c.t===filtro)&&(!k||llano(c.n+' '+desc(c)).includes(k))).sort((a,b)=>fondo.includes(a.id)-fondo.includes(b.id)||b.vivo-a.vivo),r=F?favR.filter(x=>!k||llano(x.n).includes(k)):[];
  const G=[['Streaming',l.filter(c=>c.t==='Streaming').map(filaC)],['Radios',[...l.filter(c=>c.t==='Radio').map(filaC),...r.map(filaR)]],['Canales de aire y noticias',l.filter(c=>c.t==='TV'||c.t==='Noticias').map(filaC)]];
  $('lista').innerHTML=(F?G.filter(g=>g[1].length).map(g=>`<li><h2 class="tit">${g[0]}</h2></li>`+g[1].join('')).join(''):l.map(filaC).join(''))||`<li class="nada">${F?'Tocá el corazón de un canal o una radio y queda guardado acá.':canales.length?'No hay canales con ese nombre.':''}</li>`}
 function guia(){const px=2.4,m=ahoraAR().min,con=canales.filter(c=>hoy(c).length||c.vivo);
