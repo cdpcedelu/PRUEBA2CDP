@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 00:50 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 01:05 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
@@ -227,8 +227,8 @@ body{font-size:18px}.aviso,.barra p,footer{font-size:16px}.pista button{font-siz
 #tiempo .horasC{margin:0 -18px -6px;padding:0 8px 8px}#tiempo .hz .wi{width:36px;height:36px;margin:5px auto 0}#tiempo .dia .wi{width:36px;height:36px}#tiempo .solH .wi{width:30px;height:30px;opacity:.85}
 #tiempo .datos b,#tiempo .llu b{font-weight:400}#tiempo .st b{font-size:46px!important}#tiempo .datos>.caja>b{font-size:38px}#tiempo .fila2 h3{margin:0}
 /* Cielo animado: las tarjetas no desenfocan cuadro a cuadro, para que ande liviano */
-#cielo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.concielo::after{display:none}
-.concielo #tiempo .caja,.concielo #tiempo .div{background:#0a101ca3;border-color:#ffffff26;backdrop-filter:none;-webkit-backdrop-filter:none}.concielo .hoyC{text-shadow:0 1px 14px #0000008c,0 0 3px #00000059}
+#cielo{position:absolute;top:0;left:0;width:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}.concielo::before{background:color-mix(in srgb,var(--s1) 32%,#0d0f13)!important}.concielo::after{display:none}
+.concielo #tiempo .caja,.concielo #tiempo .div{background:#ffffff12;border-color:#ffffff1f;backdrop-filter:none;-webkit-backdrop-filter:none}.concielo .hoyC{text-shadow:0 1px 14px #0000008c,0 0 3px #00000059}
 /* Barras siempre fijas. Con video, el contenido se desliza entre las dos y nada tapa al reproductor */
 header{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6)}
 body.fijo{height:100vh;height:100dvh;min-height:0;padding:0!important;display:flex;flex-direction:column;overflow:hidden}
@@ -598,6 +598,6 @@ pintaAju();traeClima();
 const reloj=()=>{$('hh').textContent=f(ahoraAR().min)};reloj();setInterval(reloj,15000);
 pinta();vivos();setInterval(vivos,6e5);
 }
-</script><script src="cielo.js?v=1" defer></script>
+</script><script src="cielo.js?v=2" defer></script>
 <script src="medir.js?v=2" defer></script>
 </body></html>

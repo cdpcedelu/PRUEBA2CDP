@@ -1,13 +1,13 @@
-// Prendido · cielo animado del clima · 2026-12-23 00:20 ARG
+// Prendido · cielo animado del clima · 2026-12-23 01:05 ARG
 // Dibuja el cielo real del momento: sol o luna, nubes, llovizna, lluvia, tormenta, niebla y nieve. Sin WebGL queda el degradé de fondo.
 (()=>{const V='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}',F=`precision highp float;
-uniform vec2 r;uniform float t,dia,oro,nub,llu,tor,nie,nev,fase,luz;
+uniform vec2 r;uniform float alt,t,dia,oro,nub,llu,tor,nie,nev,fase,luz;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return s;}
 float nubes(vec2 q){float v=t*.012;vec2 w=vec2(fb(q*1.1+v),fb(q*1.1+7.3-v*.6));float d=fb(q+w*.9+vec2(v*1.6,0.));float c=mix(.66,.24,nub);return smoothstep(c,c+.34,d);}
 float gota(vec2 u,float e,float vel,float largo,float k){u.x+=u.y*.10;u*=vec2(e,e*largo);u.y+=t*vel;vec2 c=floor(u);u.y+=h(vec2(c.x,k))*9.;c=floor(u);vec2 f=fract(u);float z=h(c+k);float x=.2+.6*h(c+k+3.1);return step(z,.42)*smoothstep(.055,.0,abs(f.x-x))*smoothstep(0.,.55,f.y)*smoothstep(1.,.86,f.y);}
-void main(){vec2 u=gl_FragCoord.xy/r;float as=r.x/r.y;vec2 q=vec2(u.x*as,u.y);vec2 L=vec2(.835*as,.705);float d=distance(q,L);
+void main(){vec2 u=gl_FragCoord.xy/r;u.y=1.-(1.-u.y)*alt;float as=r.x/r.y*alt;vec2 q=vec2(u.x*as,u.y);vec2 L=vec2(.835*as,.705);float d=distance(q,L);
  vec3 a=mix(vec3(.012,.022,.065),vec3(.075,.235,.52),dia),b=mix(vec3(.060,.095,.215),vec3(.35,.58,.80),dia);vec3 s=mix(b,a,smoothstep(0.,.85,u.y));
  s=mix(s,mix(vec3(.30,.13,.20),vec3(.88,.47,.27),smoothstep(.75,.0,u.y)),oro*.72*smoothstep(1.,.1,u.y));
  float gris=max(clamp(nub*1.1-.25,0.,1.),smoothstep(0.,.5,max(llu,tor)));vec3 G=mix(vec3(.050,.064,.095),vec3(.33,.39,.46),dia);s=mix(s,G*(.72+.5*u.y)*mix(1.,.62,tor),gris*mix(.82,.97,max(llu,tor)));
@@ -25,17 +25,18 @@ void main(){vec2 u=gl_FragCoord.xy/r;float as=r.x/r.y;vec2 q=vec2(u.x*as,u.y);ve
  if(nev>.01){float f=0.;for(int i=0;i<4;i++){float K=float(i);vec2 w=q*(9.+K*6.);w.y+=t*(.55+K*.12);w.x+=sin(t*.35+K+floor(w.y))*.22;vec2 I=floor(w),O=fract(w)-.5;f+=step(h(I+K*9.),.40)*smoothstep(.095,.02,length(O-(vec2(h(I+1.),h(I+2.))-.5)*.6))*(.9-K*.17);}s+=f*.75*nev;}
  if(nie>.01){float f=fb(vec2(q.x*1.6+t*.02,q.y*3.4-t*.006));s=mix(s,mix(vec3(.14,.165,.21),vec3(.60,.65,.70),dia),nie*(.50+.45*f));}
  s*=1.-.16*smoothstep(.55,1.05,length(u-vec2(.5,.55)));s+=(h(gl_FragCoord.xy+fract(t))-.5)*.014;gl_FragColor=vec4(s,1.);}`;
-let cv,gl,U={},E=null,raf=0,ult=0,t0=0,rayo=-9,prox=0,mal=false;const NOM=['r','t','dia','oro','nub','llu','tor','nie','nev','fase','luz'],quieto=matchMedia('(prefers-reduced-motion:reduce)');
+let cv,gl,U={},E=null,raf=0,ult=0,t0=0,rayo=-9,prox=0,mal=false;const NOM=['r','alt','t','dia','oro','nub','llu','tor','nie','nev','fase','luz'],quieto=matchMedia('(prefers-reduced-motion:reduce)');
 function crea(){cv=document.createElement('canvas');cv.id='cielo';cv.setAttribute('aria-hidden','true');gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});if(!gl)return false;
  const sh=(k,x)=>{const s=gl.createShader(k);gl.shaderSource(s,x);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s},P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,V));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,F));gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw Error('link');gl.useProgram(P);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'p');const l=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);NOM.forEach(x=>U[x]=gl.getUniformLocation(P,x));
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();mal=true;para();cv.remove();document.body.classList.remove('concielo')});document.body.prepend(cv);t0=performance.now()-Math.random()*3e5;return true}
-function mide(){const w=innerWidth,h=innerHeight,k=Math.min(1,Math.sqrt(150000/(w*h)));const W=Math.round(w*k),H=Math.round(h*k);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;gl.viewport(0,0,W,H)}}
+// El cielo ocupa solo la parte de arriba, hasta donde termina la temperatura grande, y se va con la página al deslizar
+let alto=0;function mide(){const c=document.querySelector('.hoyC'),w=document.documentElement.clientWidth,h=Math.max(200,Math.round((c?c.getBoundingClientRect().bottom+scrollY:innerHeight*.5)+34));alto=h;const V=Math.max(innerHeight,h),k=Math.min(1.5,Math.sqrt(140000/(w*h))),W=Math.round(w*k),H=Math.round(h*k);cv.style.height=h+'px';if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;gl.viewport(0,0,W,H)}gl.uniform1f(U.alt,h/V)}
 function cuadro(a){const s=(a-t0)/1000;mide();
  // Relámpago: dos destellos suaves, espaciados entre 5 y 13 segundos
  if(E.tor&&!quieto.matches&&s>prox){rayo=s;prox=s+5+Math.random()*8}const x=s-rayo,luz=quieto.matches?.25:x<0||x>.9?0:Math.exp(-x*7)*.8+(x>.22?Math.exp(-(x-.22)*6)*.55:0);
  gl.uniform2f(U.r,cv.width,cv.height);gl.uniform1f(U.t,s);gl.uniform1f(U.luz,luz);for(const k of['dia','oro','nub','llu','tor','nie','nev','fase'])gl.uniform1f(U[k],E[k]);gl.drawArrays(gl.TRIANGLES,0,3)}
-function gira(a){raf=requestAnimationFrame(gira);if(a-ult<38)return;ult=a;cuadro(a)}
+function gira(a){raf=requestAnimationFrame(gira);if(a-ult<38||scrollY>alto&&alto)return;ult=a;cuadro(a)}
 function para(){cancelAnimationFrame(raf);raf=0}
 window.prendidoCielo=(c,dia,min,sa,po)=>{if(mal)return;try{if(!cv&&!crea()){mal=true;return}}catch(e){mal=true;cv?.remove();console.warn('cielo',e);return}
  const k=c>=95?'t':c>=85||c>=70&&c<80?'s':c>=50?'l':c>=45?'n':'c',cerca=[sa,po].filter(Number.isFinite).reduce((m,x)=>Math.max(m,Math.exp(-(((min-x)/38)**2))),0),lunar=((Date.now()/864e5-10962.76)/29.530588)%1;
