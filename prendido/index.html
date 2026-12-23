@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-22 21:15 ARG -->
+<html lang="es-AR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b3440"><title>Prendido prueba</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b3440;--deep:#072630;--line:#1f5361;--ink:#f1f8f8;--soft:#a9c8ce;--live:#ff5a45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:14px 20px}
+h1{margin:0;font-size:32px;line-height:1.05;font-weight:800;font-stretch:120%}
+nav{display:flex;flex-wrap:wrap;gap:4px;background:var(--deep);border-radius:8px;padding:4px}
+nav button{padding:0 16px;border-radius:6px;font-weight:600}
+header nav button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.hora{flex:1 1 260px;display:flex;align-items:center;gap:12px;font-weight:600}
+.hora input{flex:1;accent-color:var(--live);height:44px}
+.hora output{font-size:22px;font-variant-numeric:tabular-nums}
+.aviso{margin:0;padding:8px 20px;background:var(--deep);color:var(--soft);font-size:14px}
+
+
+.av{background:radial-gradient(circle at 30% 22%,color-mix(in srgb,var(--c),#fff 55%),var(--c) 48%,color-mix(in srgb,var(--c),#06222b 38%))!important}
+.av svg{width:58%;height:58%;margin:auto;fill:none;stroke:#06222b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.av{place-items:center;place-content:stretch!important}
+.tele:not(.vacia){position:relative;overflow:hidden;display:block!important;padding:0!important;text-align:left!important;color:#fff!important}
+.tele>svg{position:absolute;inset:0;width:100%;height:100%}
+.tele>span{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;background:linear-gradient(transparent,#041a21e6)}
+.tele small{margin-top:3px!important}
+
+
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:12px 20px}
+.filtros button{flex:none;padding:0 16px;border:1px solid var(--line);border-radius:8px}
+.filtros button[aria-pressed=true]{background:var(--line);border-color:var(--soft);font-weight:700}
+.grilla{overflow-x:auto;position:relative;border-block:1px solid var(--line);scroll-behavior:smooth}
+.lienzo{position:relative;width:calc(var(--ch) + 1080px*2.4);--ch:148px}
+.fila,.horas{display:flex;border-bottom:1px solid var(--line);height:72px}
+.horas{height:34px;font-size:14px;color:var(--soft)}
+.canal{position:sticky;left:0;z-index:3;width:var(--ch);flex:none;background:var(--deep);padding:0 10px 0 14px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;line-height:1.2;font-weight:700;min-height:0}
+.canal small{font-weight:500;font-size:13px;color:var(--soft)}
+.canal small.on{color:var(--live);font-weight:700}
+.pista{position:relative;flex:1}
+.pista button,.pista span{position:absolute;top:5px;bottom:5px;border-radius:5px;padding:6px 10px;text-align:left;overflow:clip;line-height:1.2;color:#06222b;background:var(--c);min-height:0;font-weight:700;font-size:15px}
+.pista .no{opacity:.42}
+.pista b{display:block;position:sticky;left:calc(var(--ch) + 8px);width:max-content;max-width:100%;font-weight:700}.pista small{display:block;font-weight:500;font-size:13px;white-space:nowrap}
+.horas span{position:absolute;top:6px}
+.ahora{position:absolute;top:0;bottom:0;width:3px;background:var(--live);z-index:2;pointer-events:none}
+@media(max-width:600px){.lienzo{--ch:112px}.canal{font-size:14px;padding-left:10px}}
+
+
+#ahora{max-width:760px;margin:auto;padding-bottom:28px}
+.busca{padding:12px 16px 4px}.busca input{width:100%;height:48px;border:0;border-radius:24px;background:#ffffff1c;color:var(--ink);font:inherit;padding:0 20px}
+.busca input::placeholder{color:var(--soft)}
+.vivos{display:flex;gap:14px;overflow-x:auto;padding:12px 16px}
+.vivos button{flex:none;width:72px;font-size:13px;line-height:1.2;padding:0}
+.av{display:grid;place-content:center;width:52px;height:52px;border-radius:50%;background:var(--c);color:#06222b;font-weight:800;font-size:17px;flex:none}
+.on>.av{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--live)}
+.vivos .av{width:60px;height:60px;margin:6px auto 10px}
+.lista{list-style:none;margin:0;padding:0}
+.lista button:not(.cor){display:grid;grid-template-columns:auto 1fr auto;gap:0 16px;align-items:center;width:100%;min-height:80px;padding:10px 18px;text-align:left}
+.lista button:active{background:#ffffff14}
+.lista b{display:block;font-size:17px}.lista i{display:block;font-style:normal;color:var(--soft);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lista em{font-style:normal;font-size:13px;color:var(--soft);text-align:right}.lista .on em{color:var(--live);font-weight:700}
+.nada{padding:24px 18px;color:var(--soft)}
+#canal{max-width:760px;margin:auto;padding-bottom:28px}
+#canal .tele{aspect-ratio:16/9}
+.cab{display:flex;align-items:center;gap:12px;padding:8px 12px}.cab h2{margin:0;flex:1;font-size:22px}.cab button{padding:0 14px;font-weight:700}
+.dato{padding:16px 18px 6px}.dato p{margin:0;color:var(--soft)}.dato strong{display:block;font-size:24px;line-height:1.15}
+.gordos{display:grid;gap:10px;padding:14px 16px}
+.gordos button{width:100%;min-height:60px;border-radius:30px;font-size:18px;font-weight:700;background:#ffffff1f;border:1px solid #ffffff38;backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 1px 0 #ffffff40}
+.gordos .pri{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+.sig{list-style:none;margin:0;padding:4px 18px}.sig li{display:flex;gap:16px;padding:12px 0;border-top:1px solid var(--line)}.sig span{color:var(--soft);font-variant-numeric:tabular-nums}
+.abajo{display:none}
+@media(max-width:600px){
+ body{background:radial-gradient(120% 60% at 100% 0,#19616f,transparent 70%),radial-gradient(110% 55% at 0 100%,#5b3550,transparent 72%),var(--bg);background-attachment:fixed;min-height:100dvh;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+ header{position:sticky;top:0;z-index:6;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 6px;gap:0 16px;background:#0b344099;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border-bottom:1px solid #ffffff1f}
+ .fijo header{position:static}
+ header nav{display:none}h1{font-size:28px}.hora{flex:1 1 150px;font-size:14px}.hora label{display:none}.hora output{font-size:17px}
+ .aviso{background:none;padding:8px 18px 0;font-size:13px}
+ .abajo{position:fixed;z-index:8;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:34px;background:#0a2a34a6;backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);border:1px solid #ffffff33;box-shadow:inset 0 1px 0 #ffffff4d,0 10px 30px #0006}
+ .fijo .abajo{position:static;margin:16px 12px 0}
+ .fijo{padding-bottom:16px!important}
+ .abajo button{min-height:58px;border-radius:28px;font-size:13px;font-weight:600;display:grid;justify-items:center;align-content:center;gap:3px;padding:0}
+ .abajo button[aria-pressed=true]{background:#ffffff2e;font-weight:800}
+ .abajo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .canal,.cuadro{background:#072630}
+ #multi{padding:10px 12px 0}.barra button[data-n]{flex:1;min-height:52px;border-radius:26px}.barra p{flex-basis:100%;order:2}
+ .cuadro{border-radius:20px}.pie{padding:8px;gap:8px}.pie button{flex:1;min-height:50px;border-radius:25px;background:#ffffff1c}.pie .son{background:var(--live)}
+ .control{grid-template-columns:1fr}.control button{min-height:64px;border-radius:20px;padding:10px 18px;font-size:17px}
+}
+@media (prefers-reduced-transparency:reduce){header,.abajo,.gordos button{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}header,.abajo{background:var(--deep)!important}}
+
+
+#radios{max-width:760px;margin:auto;padding-bottom:28px}
+.tit{margin:18px 18px 4px;font-size:22px}.sub{margin:0 18px 8px;color:var(--soft);font-size:15px}
+.cerca{display:block;width:calc(100% - 32px);margin:12px 16px 4px;min-height:56px;border-radius:28px;background:var(--ink);color:var(--deep);font-weight:700;font-size:17px}
+.radio{display:flex;align-items:center;padding-right:10px}.radio .ir{flex:1}
+.cor{flex:none;width:52px;height:52px;display:grid;place-content:center;border-radius:50%}
+.cor svg,#suena svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.cor[aria-pressed=true]{color:var(--live)}.cor[aria-pressed=true] svg,#suena .cor[aria-pressed=true] svg{fill:currentColor}
+.tv{width:52px;height:52px;flex:none;display:grid;place-content:center}.gordos .tv{width:100%;height:auto;display:flex;align-items:center;justify-content:center;gap:12px}.tv svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+dialog{border:1px solid #ffffff33;border-radius:28px;background:#0a2a34;color:var(--ink);max-width:440px;width:calc(100% - 32px);padding:24px}dialog::backdrop{background:#021318b8}dialog h2{margin:0 0 8px;font-size:24px}dialog p{margin:0 0 14px}dialog button{width:100%;min-height:56px;border-radius:28px;background:var(--ink);color:var(--deep);font-weight:700}
+#suena{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:16px;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 12px;border-radius:32px;background:#0a2a34b8;border:1px solid #ffffff33;backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);box-shadow:inset 0 1px 0 #ffffff4d}
+#suena div{flex:1;line-height:1.25}#suena div small{display:block;color:var(--soft);font-size:13px}#suena b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#suena .av{width:44px;height:44px;font-size:15px}
+#suena .alto{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--deep);display:grid;place-content:center}
+.fijo #suena{position:static;transform:none;margin:12px auto}
+.conradio{padding-bottom:100px}
+@media(max-width:600px){#suena{bottom:calc(94px + env(safe-area-inset-bottom,0px))}body.conradio{padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))}}
+
+
+#multi{padding:14px 20px 28px;max-width:1240px;margin:auto}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.barra p{margin:0;color:var(--soft);font-size:14px;flex:1 1 220px}
+.barra button{padding:0 14px;border:1px solid var(--line);border-radius:8px}
+.barra button[aria-pressed=true]{background:var(--ink);color:var(--deep);font-weight:700}
+.cuadros{display:grid;gap:12px;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.cuadro{background:var(--deep);border-radius:8px;overflow:hidden;outline:3px solid transparent}
+.cuadro.sel{outline-color:var(--ink)}
+.tele{width:100%;aspect-ratio:16/9;background:var(--c,#123f4b);color:#06222b;display:grid;place-content:center;text-align:center;padding:12px;font-weight:800;font-size:clamp(20px,3vw,38px);line-height:1.05;font-stretch:115%}
+.tele.vacia{color:var(--soft);font-size:17px;font-weight:600}
+.tele small{display:block;font-size:15px;font-weight:600;margin-top:8px}
+.pie{display:flex;gap:4px;padding:4px 6px}
+.pie button{padding:0 10px;border-radius:6px;font-size:15px;font-weight:600}
+.pie .son{background:var(--live);color:#2a0400}
+h2{font-size:20px;margin:22px 0 10px}
+.control{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px}
+.control button{background:var(--c);color:#06222b;border-radius:6px;padding:8px 10px;text-align:left;font-weight:700;line-height:1.2}
+.control small{display:block;font-weight:500;font-size:13px}
+@media(max-width:600px){.cuadros{--cols:1!important}}
+
+.mini{width:96px;aspect-ratio:16/9;border-radius:10px;object-fit:cover;background:var(--c);display:block}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fff}
+.video{width:100%;aspect-ratio:16/9;background:#041a21}.video iframe{width:100%;height:100%;border:0;display:block}
+.falla{height:100%;display:grid;place-content:center;gap:10px;text-align:center;padding:16px}.falla p{margin:0}
+.gordos a,.falla a{display:grid;place-content:center;min-height:60px;border-radius:30px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;background:#ffffff1f;border:1px solid #ffffff38;padding:0 22px}
+.nombre{margin:0;padding:8px 14px 0;font-weight:700}
+.reloj{margin-left:auto;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+footer{max-width:760px;margin:auto;padding:20px 18px;color:var(--soft);font-size:13px}footer a{color:inherit}
+</style></head><body>
+<header><h1>Prendido</h1><nav aria-label="Vistas"><button data-v="ahora">Ahora</button><button data-v="guia">Guía</button><button data-v="multi">Multipantalla</button><button data-v="radios">Radios</button><button data-v="fav">Favoritos</button></nav><span class="reloj" id="hh"></span></header>
+<p class="aviso" id="aviso">Buscando quién está en vivo.</p>
+<section id="ahora"><div class="busca"><input id="q" type="search" placeholder="Buscar canal" aria-label="Buscar canal"></div><div class="filtros" id="chips"></div><ul class="lista" id="lista"></ul></section>
+<section id="canal" hidden></section>
+<main id="guia" hidden><div class="grilla" id="grilla" tabindex="0" aria-label="Grilla horaria"><div class="lienzo" id="lienzo"></div></div></main>
+<section id="multi" hidden><div class="barra" id="barra"><button data-n="1">1</button><button data-n="2">2</button><button data-n="4" id="cuatro">4</button><p>Elegí un cuadro y después un canal. Tocá play en cada video. Suena uno solo.</p></div><div class="cuadros" id="cuadros"></div><h2>Cambiar de canal</h2><div class="control" id="control"></div></section>
+<section id="radios" hidden><div class="busca"><input id="zona" type="search" autocomplete="off" placeholder="Ciudad, radio o frecuencia" aria-label="Buscar radios"></div><button class="cerca" id="cerca">Radios cerca de mí</button><div id="rres"></div></section>
+<footer>Versión de prueba. Los videos son de <a href="https://www.youtube.com/t/terms">YouTube</a> y se rigen por sus términos; al verlos, Google recibe datos según su <a href="https://policies.google.com/privacy">política de privacidad</a>. Radios: <a href="https://www.radio-browser.info">Radio Browser</a>. Vivos: catálogo abierto <a href="https://github.com/simpleproducts/live-channels">live-channels</a>. Tus favoritos quedan solo en este equipo.</footer>
+<div id="suena" hidden></div><audio id="audio" preload="none"></audio>
+<nav class="abajo" id="abajo" aria-label="Secciones">
+<button data-v="ahora"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M4 4a11 11 0 0 0 0 16M20 4a11 11 0 0 1 0 16"/></svg>Ahora</button>
+<button data-v="guia"><svg viewBox="0 0 24 24"><path d="M3 6h9M15 6h6M3 12h5M11 12h10M3 18h12M18 18h3"/></svg>Guía</button>
+<button data-v="multi"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg>Multi</button>
+<button data-v="radios"><svg viewBox="0 0 24 24"><path d="M5 9 17 4"/><rect x="3" y="9" width="18" height="11" rx="2"/><circle cx="8.5" cy="14.5" r="2.5"/><path d="M14 13h4M14 16h4"/></svg>Radios</button>
+<button data-v="fav"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>Favoritos</button></nav>
+<script>
+{
+const $=i=>document.getElementById(i),TV=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5M3 13a7 7 0 0 1 7 7M3 17a3 3 0 0 1 3 3"/></svg>`;
+const esc=x=>String(x??'').replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';');
+const llano=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const ico=[
+'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
+'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+'<path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"/>',
+'<path d="m12 9-5 12M12 9l5 12M9 16h6"/><circle cx="12" cy="7" r="1.6"/><path d="M7.5 3a6 6 0 0 0 0 8M16.500 3a6 6 0 0 1 0 8"/>',
+'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 6a6 6 0 0 1 6 6"/>',
+'<rect x="3" y="7" width="12" height="11" rx="2"/><path d="m15 11 6-3v9l-6-3"/>',
+'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',
+'<path d="M5 12V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M3 12a2 2 0 0 1 4 0v3h10v-3a2 2 0 0 1 4 0v6H3zM6 18v2M18 18v2"/>',
+'<path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/>'];
+const mic=(x,y)=>`<path d="M${x} ${y+16}v26" stroke="#072630" stroke-width="3"/><rect x="${x-6}" y="${y}" width="12" height="20" rx="6" fill="#0b2c37"/><path d="M${x-3} ${y+4}v9" stroke="#8fb4bd" stroke-width="2"/>`;
+const escena=c=>{const o=`color-mix(in srgb,var(--c),#06222b 45%)`,l=`color-mix(in srgb,var(--c),#fff 45%)`;let d;
+ if(c.t==='Radio')d=`<circle cx="112" cy="74" r="86" fill="${l}" opacity=".35"/><circle cx="112" cy="74" r="58" fill="${l}" opacity=".5"/><path d="M112 118v70" stroke="#072630" stroke-width="7"/><path d="M76 74a36 40 0 0 0 72 0" fill="none" stroke="#072630" stroke-width="6"/><rect x="88" y="22" width="48" height="84" rx="24" fill="#0b2c37"/><path d="M94 48h36M94 60h36M94 72h36" stroke="#5f8893" stroke-width="3"/><path d="M99 36c2-5 6-7 10-8" stroke="#d9eef2" stroke-width="4" stroke-linecap="round"/><rect x="204" y="34" width="86" height="30" rx="6" fill="#ff5a45"/><rect x="204" y="34" width="86" height="6" rx="3" fill="#ffa193"/><text x="247" y="55" text-anchor="middle" font-size="14" font-weight="800" fill="#2a0400">AL AIRE</text>`;
+ else if(c.t==='Noticias'||c.t==='TV')d=`<path d="M0 118V70h26V44h30v34h22V56h34v-26h26v52h28V50h36v36h24V62h32v28h26V40h36v78z" fill="${o}" opacity=".55"/><path d="M0 128v-26h40V84h34v22h52V92h40v18h54V88h44v20h56v20z" fill="${o}"/><path d="M34 122h252l-24 58H58z" fill="#0b2c37"/><path d="M34 122h252l-4 10H38z" fill="${l}"/><circle cx="160" cy="84" r="17" fill="#0b2c37"/><path d="M126 122c2-24 66-24 68 0z" fill="#123f4b"/>`;
+ else d=`<rect x="22" y="22" width="92" height="66" rx="4" fill="${l}"/><path d="M68 22v66M22 55h92" stroke="${o}" stroke-width="4"/><path d="M196 0v24" stroke="#072630" stroke-width="3"/><path d="M168 46a28 24 0 0 1 56 0z" fill="#0b2c37"/><path d="M168 46h56l34 80H134z" fill="#fff" opacity=".22"/>${[70,132,194,256].map((x,i)=>`<circle cx="${x}" cy="92" r="13" fill="${i%2?'#123f4b':'#0b2c37'}"/><path d="M${x-24} 132c0-34 48-34 48 0z" fill="${i%2?'#ff5a45':'#f1f8f8'}"/>`).join('')}<path d="M22 128h276v12H22z" fill="${l}"/><path d="M30 140h260l-12 40H42z" fill="#0b2c37"/>${[94,166,230].map(x=>mic(x,102)).join('')}`;
+ return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="var(--c)"/><path d="M0 126h320v54H0z" fill="${o}"/>${d}</svg>`};
+const AR='America/Argentina/Buenos_Aires',PAL=['#f4cf4b','#62cbd6','#ee8fc0','#8fd694','#ff9b7a','#dfeaec'];
+const f=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const ahoraAR=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:AR,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',weekday:'short'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{fecha:`${p.year}-${p.month}-${p.day}`,dia:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),min:+p.hour*60+ +p.minute}};
+// [días, inicio, fin, programa]. Vigencia: desde. Fuentes en la especificación.
+const LV=[1,2,3,4,5],grillas={
+'ar.urbana':{desde:'2026-01-01',b:[[LV,360,540,'De Acá en Más'],[LV,540,780,'Perros de la Calle'],[LV,780,1020,'Todo Pasa'],[LV,1020,1200,'Vuelta y Media']]},
+'ar.luzu':{desde:'2027-01-04',b:[[LV,410,420,'Luzu Te Activa'],[LV,420,480,'FM Luzu'],[LV,480,600,'Antes Que Nadie'],[LV,600,750,'Nadie Dice Nada'],[LV,750,870,'Patria y Familia'],[LV,870,990,'Se Fue Larga'],[[1,2,3,4],990,1050,'FM Luzu al Atardecer'],[[5],990,1050,'FM Match'],[[6],570,660,'Los No Talentos'],[[6],660,780,'PLP']]},
+'ar.olga':{desde:'2027-01-04',b:[[LV,420,480,'Un día feliz'],[LV,480,600,'Sería increíble'],[LV,600,720,'Quizás mañana']]}};
+const hoy=c=>{const g=grillas[c.id],n=ahoraAR();return g&&n.fecha>=g.desde?g.b.filter(b=>b[0].includes(n.dia)).map(b=>b.slice(1)):[]};
+const prog=c=>{const m=ahoraAR().min;return hoy(c).find(p=>p[0]<=m&&m<p[1])};
+const orden=['ar.luzu','ar.olga','ar.urbana','ar.lacasa','ar.azz','ar.blender','ar.gelatina','ar.conVos','ar.mitre','ar.cadena3','ar.la100','ar.futurock','ar.tn','ar.c5n','ar.a24','ar.lnmas','ar.cronica','ar.telefe','ar.america','ar.tvpublica','ar.elonce'];
+const tipo={streaming:'Streaming',radio:'Radio',news:'Noticias',economy:'Noticias',broadcast:'TV',regional:'TV',sports:'TV'};
+let canales=[],radios=null,vista='ahora',antes='ahora',abierto=null,filtro='Todos',n=innerWidth<=600?2:4,sel=0,audio=0,tv=[null,null,null,null],fav=[],favR=[],radio=null,estadoR='',ciudad=null,lugar='';
+try{const s=JSON.parse(localStorage.prendidoReal||'{}');if(Array.isArray(s.fav))fav=s.fav;if(Array.isArray(s.favR))favR=s.favR;if(Array.isArray(s.tv))tv=[0,1,2,3].map(i=>s.tv[i]||null)}catch(e){}
+const guarda=()=>{try{localStorage.prendidoReal=JSON.stringify({fav,favR,tv})}catch(e){}};
+const C=id=>canales.find(c=>c.id===id);
+const mini=c=>`<img class="mini" loading="lazy" alt="" src="https://i.ytimg.com/vi/${c.v}/mqdefault${c.vivo?'_live':''}.jpg">`;
+const desc=c=>{const p=prog(c);return p?p[2]:c.vivo?'Transmitiendo ahora':'Fuera del aire'};
+const cor=(k,si,nom)=>`<button class="cor" data-h="${esc(k)}" aria-pressed="${si}" aria-label="${si?'Quitar de favoritos':'Guardar en favoritos'}: ${esc(nom)}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg></button>`;
+const filaC=c=>`<li class="radio" style="--c:${c.c}"><button class="ir ${c.vivo?'on':''}" data-c="${c.id}">${mini(c)}<span><b>${esc(c.n)}</b><i>${esc(desc(c))}</i></span><em>${c.vivo?'En vivo':c.t}</em></button>${cor(c.id,fav.includes(c.id),c.n)}</li>`;
+
+// ---------- vivos ----------
+async function vivos(){
+ try{const r=await fetch('https://raw.githubusercontent.com/simpleproducts/live-channels/main/docs/countries/AR.json',{cache:'no-cache'});if(!r.ok)throw 0;const d=await r.json();
+  const l=d.channels.filter(c=>tipo[c.category]&&/^[\w-]{11}$/.test(c.youtubeVideoId||'')&&c.embeddable!==false).map((c,i)=>({id:c.id,n:c.name,t:tipo[c.category],v:c.youtubeVideoId,ch:c.youtubeChannelId,vivo:!!c.live,c:PAL[i%PAL.length]}));
+  const k=c=>{const i=orden.indexOf(c.id);return i<0?99:i};l.sort((a,b)=>k(a)-k(b));canales=l;
+  $('aviso').textContent=`${l.filter(c=>c.vivo).length} señales en vivo. El estado se actualiza cada hora, así que alguna puede haber cortado.`;
+  if(!tv.some(Boolean))l.filter(c=>c.vivo).slice(0,4).forEach((c,i)=>tv[i]=c.id);
+  if(vista!=='canal')pinta();
+ }catch(e){if(!canales.length)$('aviso').textContent='No pude cargar los vivos. Revisá la conexión y recargá la página. Las radios funcionan igual.'}
+}
+// ---------- YouTube ----------
+let api;const YTapi=()=>api??=new Promise(ok=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)});
+const enlace=c=>c.vivo?`https://www.youtube.com/watch?v=${c.v}`:`https://www.youtube.com/channel/${c.ch}/live`;
+async function reproduce(caja,c,{auto,mudo}){
+ const d=document.createElement('div');caja.replaceChildren(d);const o={c,p:null,muerto:false};
+ await YTapi();if(o.muerto||!d.isConnected)return o;
+ o.p=new YT.Player(d,{videoId:c.v,playerVars:{autoplay:auto?1:0,playsinline:1,rel:0,origin:location.origin},events:{
+  onReady:e=>{if(mudo())e.target.mute()},
+  onStateChange:e=>{if(e.data===1&&!mudo())cortaRadio()},
+  onError:()=>{caja.innerHTML=`<div class="falla"><p>${esc(c.n)} no deja ver este video acá.</p><a href="${enlace(c)}" target="_blank" rel="noopener">Ver en YouTube</a></div>`}}});
+ return o}
+const suelta=o=>{if(o){o.muerto=true;try{o.p?.destroy()}catch(e){}}};
+let unico=null;
+function ficha(){
+ const c=C(abierto);if(!c)return;
+ $('canal').style.setProperty('--c',c.c);
+ $('canal').innerHTML=`<div class="cab"><button data-x="volver">Volver</button><h2>${esc(c.n)}</h2></div><div class="video"></div><div class="dato"><strong>${esc(desc(c))}</strong><p>${c.vivo?'En vivo':'Lo último que transmitió'}</p></div><div class="gordos"><button class="pri" data-x="sumar">Sumar a multipantalla</button><a href="${enlace(c)}" target="_blank" rel="noopener">Ver en la tele desde YouTube</a><button data-x="fav"></button></div>`;
+ botonFav();cortaRadio();suelta(unico);const caja=$('canal').querySelector('.video');reproduce(caja,c,{auto:true,mudo:()=>false}).then(o=>{if(vista==='canal'&&abierto===c.id)unico=o;else suelta(o)});
+}
+const botonFav=()=>{const b=$('canal').querySelector('[data-x=fav]');if(b)b.textContent=fav.includes(abierto)?'Quitar de favoritos':'Guardar en favoritos'};
+// ---------- multipantalla: cada cuadro se toca solo si cambia su canal ----------
+const slots=[0,1,2,3].map(i=>{const e=document.createElement('div');e.className='cuadro';e.innerHTML=`<div class="video"></div><p class="nombre"></p><div class="pie"><button data-a="${i}"></button><button data-g="${i}"></button><button data-s="${i}">Cambiar</button><button data-q="${i}">Quitar</button></div>`;$('cuadros').append(e);return{e,id:null,o:null}});
+function limpiaSlot(s){suelta(s.o);s.o=null;s.id=null;s.e.querySelector('.video').replaceChildren()}
+function multi(){
+ const max=innerWidth<=600?2:4;$('cuatro').hidden=max<4;n=Math.min(n,max);sel=Math.min(sel,n-1);if(audio>=n)audio=0;
+ $('barra').querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));$('cuadros').style.setProperty('--cols',n===1?1:2);
+ slots.forEach((s,i)=>{const c=C(tv[i]);s.e.hidden=i>=n;if(i>=n){if(s.id)limpiaSlot(s);return}
+  s.e.classList.toggle('sel',i===sel);s.e.querySelector('.nombre').textContent=c?c.n:'Elegí un canal abajo';
+  const a=s.e.querySelector('[data-a]');a.textContent=i===audio?'Suena':'Escuchar';a.classList.toggle('son',i===audio);s.e.querySelector('[data-g]').textContent=n===1?'Volver':'Agrandar';
+  if(s.id!==(c?.id||null)){limpiaSlot(s);if(c){s.id=c.id;reproduce(s.e.querySelector('.video'),c,{auto:i===0&&!slots.some(x=>x.o),mudo:()=>audio!==i}).then(o=>{if(s.id===c.id&&vista==='multi')s.o=o;else suelta(o)})}}
+  else if(s.o?.p?.mute)i===audio?s.o.p.unMute():s.o.p.mute()});
+ $('control').innerHTML=canales.filter(c=>c.vivo).map(c=>`<button data-c="${c.id}" style="--c:${c.c}">${esc(c.n)}<small>${esc(desc(c))}</small></button>`).join('')||'<p class="nada">No hay canales en vivo ahora.</p>';
+}
+const pone=id=>{const ya=tv.slice(0,n).indexOf(id);if(ya>=0)sel=audio=ya;else{const v=tv.indexOf(id);if(v>=0)tv[v]=null;tv[sel]=id;audio=sel}guarda()};
+// ---------- radios ----------
+const SRV=['de1','de2','fi1','nl1','at1'].map(x=>`https://${x}.api.radio-browser.info`);let srv=SRV[0],cargando;
+const trae=()=>cargando??=(async()=>{for(const s of SRV){try{const r=await fetch(`${s}/json/stations/search?countrycode=AR&hidebroken=true&order=clickcount&reverse=true&limit=5000`,{signal:AbortSignal.timeout(12000)});if(!r.ok)continue;const d=await r.json();srv=s;const vistas=new Set;
+  radios=d.filter(x=>/^https:/.test(x.url_resolved||x.url)).map(x=>({id:x.stationuuid,n:x.name.trim(),z:x.state||'',tags:x.tags||'',u:x.url_resolved||x.url,h:x.hls===1,i:/^https:/.test(x.favicon)?x.favicon:'',w:/^https?:/.test(x.homepage)?x.homepage:'',la:x.geo_lat,lo:x.geo_long})).filter(x=>x.n&&!vistas.has(x.u)&&vistas.add(x.u));return}catch(e){}}cargando=null;throw 0})();
+const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+// Radios de ciudades chicas que la base suele tener sin ubicación
+const locales={'concepcion del uruguay':['lt11','uner','radio 9 digital','fenix','buen anuncio','radio folk','impacto','portica','franca','radio f5','general ramirez']};
+const avR=x=>`<span class="av" style="--c:${PAL[x.n.length%6]}">${x.i?`<img src="${esc(x.i)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<svg viewBox="0 0 24 24">${ico[[0,1,4,8,3][x.n.length%5]]}</svg>`}</span>`;
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.closest('.av'))t.outerHTML=`<svg viewBox="0 0 24 24">${ico[3]}</svg>`;else if(t.classList?.contains('mini')&&t.src.includes('_live'))t.src=t.src.replace('_live','')},true);
+const filaR=x=>`<li class="radio"><button class="ir ${radio?.id===x.id?'on':''}" data-r="${x.id}">${avR(x)}<span><b>${esc(x.n)}</b><i>${esc(x.d!=null?`A ${Math.round(x.d)} km. ${x.z}`:x.z||'Argentina')}</i></span><em>${radio?.id===x.id?'Suena':''}</em></button>${cor('r:'+x.id,favR.some(y=>y.id===x.id),x.n)}</li>`;
+let turno=0;
+async function buscaR(){
+ const yo=++turno,k=llano($('zona').value.trim()),R=$('rres');
+ if(!k&&!ciudad){R.innerHTML='<h2 class="tit">¿De dónde querés escuchar?</h2><p class="sub">Escribí una ciudad de Argentina, el nombre de una radio o su frecuencia.</p>'+`<ul class="lista">${['Concepción del Uruguay','Córdoba','Rosario','Paraná','Mendoza'].map(z=>`<li><button data-z="${z}" style="--c:${PAL[z.length%6]}"><span class="av"><svg viewBox="0 0 24 24">${ico[3]}</svg></span><span><b>${z}</b></span><em></em></button></li>`).join('')}</ul>`;return}
+ if(!radios){R.innerHTML='<p class="nada">Buscando radios.</p>';try{await trae()}catch(e){if(yo===turno)R.innerHTML='<p class="nada">La base de radios no responde. Probá de nuevo en un minuto.</p>';return}}
+ let pto=ciudad;
+ if(k&&k.length>3){try{const g=await(await fetch(`https://apis.datos.gob.ar/georef/api/v2.0/localidades?nombre=${encodeURIComponent(k)}&max=5`,{signal:AbortSignal.timeout(5000)})).json(),l=(g.localidades||[]).find(x=>llano(x.nombre)===k)||(g.localidades||[]).find(x=>llano(x.nombre).startsWith(k));if(l)pto={la:l.centroide.lat,lo:l.centroide.lon,n:l.nombre}}catch(e){}}
+ if(yo!==turno)return;
+ const loc=locales[k]||(pto&&locales[llano(pto.n)])||[],pal=k.split(/\s+/).filter(Boolean),res=new Map;
+ for(const x of radios){const t=llano(x.n+' '+x.tags+' '+x.z),nom=llano(x.n),d=pto&&x.la!=null?km(pto.la,pto.lo,x.la,x.lo):null;let p=null;
+  if(d!=null&&d<=40)p=d/40;if(loc.some(a=>nom.includes(a)))p=Math.min(p??9,.1);if(pal.length&&pal.every(w=>t.includes(w)))p=Math.min(p??9,pal.every(w=>nom.includes(w))?.05:2);
+  if(p!=null)res.set(x.id,{...x,d:d!=null&&d<=40?d:null,p})}
+ const l=[...res.values()].sort((a,b)=>a.p-b.p);
+ R.innerHTML=l.length?`<h2 class="tit">${l.length} ${l.length===1?'radio':'radios'}${pto?` cerca de ${esc(pto.n)}`:''}</h2><ul class="lista">${l.slice(0,30).map(filaR).join('')}</ul>${l.length>30?'<p class="sub">Muestro las primeras 30. Escribí más para afinar.</p>':''}`:'<p class="nada">No encontré radios para esa búsqueda. Probá con la ciudad más cercana.</p>';
+}
+const A=$('audio');let espera,hls;
+const avisaR=t=>{estadoR=t;barraR()};
+async function pon(x){
+ clearTimeout(espera);hls?.destroy();hls=null;radio=x;avisaR('Conectando');callaVideos();
+ if((x.h||/\.m3u8/.test(x.u))&&!A.canPlayType('application/vnd.apple.mpegurl')){try{await new Promise((ok,no)=>{if(window.Hls)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});if(radio!==x)return;hls=new Hls;hls.loadSource(x.u);hls.attachMedia(A)}catch(e){}}else A.src=x.u;
+ A.play().catch(e=>{if(radio===x&&e.name!=='AbortError')avisaR('No se pudo reproducir')});
+ espera=setTimeout(()=>{if(radio===x&&estadoR==='Conectando')avisaR('La señal no responde')},10000);
+ fetch(`${srv}/json/url/${x.id}`).catch(()=>{});
+ if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:x.n,artist:'Prendido',artwork:x.i?[{src:x.i}]:[]});navigator.mediaSession.setActionHandler('pause',()=>A.pause());navigator.mediaSession.setActionHandler('play',()=>pon(x));navigator.mediaSession.setActionHandler('stop',cortaRadio)}
+ refresca()}
+function cortaRadio(){if(!radio)return;radio=null;clearTimeout(espera);hls?.destroy();hls=null;A.pause();A.removeAttribute('src');A.load();barraR();refresca()}
+A.onplaying=()=>radio&&avisaR('Suena ahora');A.onerror=()=>radio&&A.getAttribute('src')&&avisaR('No se pudo reproducir');
+function callaVideos(){for(const o of[unico,...slots.map(s=>s.o)])try{o?.p?.pauseVideo?.()}catch(e){}}
+const refresca=()=>{if(vista==='radios')$('rres').querySelectorAll('.ir').forEach(b=>{const y=b.dataset.r===radio?.id;b.classList.toggle('on',y);b.querySelector('em').textContent=y?'Suena':''});else if(vista==='fav')lista()};
+function barraR(){const x=radio;$('suena').hidden=!x;document.body.classList.toggle('conradio',!!x);if(!x)return;
+ $('suena').innerHTML=`${avR(x)}<div><b>${esc(x.n)}</b><small>${esc(estadoR)}</small></div>${A.remote||A.webkitShowPlaybackTargetPicker?`<button class="tv" data-t aria-label="Escuchar en la tele">${TV}</button>`:''}${cor('r:'+x.id,favR.some(y=>y.id===x.id),x.n)}<button class="alto" data-r="${x.id}" aria-label="Detener"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1" fill="currentColor"/></svg></button>`}
+// ---------- vistas ----------
+function lista(){const F=vista==='fav',k=llano($('q').value);$('chips').hidden=F;
+ $('chips').innerHTML=['Todos','Streaming','Radio','Noticias','TV'].map(x=>`<button data-f="${x}" aria-pressed="${x===filtro}">${x}</button>`).join('');
+ const l=canales.filter(c=>(F?fav.includes(c.id):filtro==='Todos'||c.t===filtro)&&(!k||llano(c.n+' '+desc(c)).includes(k))).sort((a,b)=>b.vivo-a.vivo),r=F?favR.filter(x=>!k||llano(x.n).includes(k)):[];
+ const G=[['Streaming',l.filter(c=>c.t==='Streaming').map(filaC)],['Radios',[...l.filter(c=>c.t==='Radio').map(filaC),...r.map(filaR)]],['Canales de aire y noticias',l.filter(c=>c.t==='TV'||c.t==='Noticias').map(filaC)]];
+ $('lista').innerHTML=(F?G.filter(g=>g[1].length).map(g=>`<li><h2 class="tit">${g[0]}</h2></li>`+g[1].join('')).join(''):l.map(filaC).join(''))||`<li class="nada">${F?'Tocá el corazón de un canal o una radio y queda guardado acá.':canales.length?'No hay canales con ese nombre.':''}</li>`}
+function guia(){const px=2.4,m=ahoraAR().min,con=canales.filter(c=>hoy(c).length||c.vivo);
+ $('lienzo').style.width=`calc(var(--ch) + ${1440*px}px)`;
+ $('lienzo').innerHTML=`<div class="horas"><div class="canal"></div><div class="pista">${Array.from({length:24},(_,i)=>`<span style="left:${i*60*px}px;background:none;color:inherit;padding:0 6px;font-weight:600;top:0">${f(i*60)}</span>`).join('')}</div></div>`+con.map(c=>{const g=hoy(c);return `<div class="fila" style="--c:${c.c}"><button class="canal" data-c="${c.id}">${esc(c.n)}<small class="${c.vivo?'on':''}">${c.vivo?'En vivo':c.t}</small></button><div class="pista">${(g.length?g:[[Math.max(0,m-60),1440,'En vivo ahora']]).map(p=>`<button data-c="${c.id}" class="${p[1]<=m?'no':''}" style="left:${p[0]*px}px;width:${(p[1]-p[0])*px-3}px"><b>${esc(p[2])}<small>${g.length?`${f(p[0])} a ${f(p[1]%1440)}`:'Grilla por cargar'}</small></b></button>`).join('')}</div></div>`}).join('')+`<div class="ahora" style="left:calc(var(--ch) + ${m*px}px)"></div>`;
+ $('grilla').scrollLeft=Math.max(0,m*px-90)}
+function pinta(){
+ for(const v of['guia','multi','radios','canal'])$(v).hidden=vista!==v;$('ahora').hidden=vista!=='ahora'&&vista!=='fav';
+ if(vista!=='canal'){suelta(unico);unico=null;$('canal').replaceChildren()}if(vista!=='multi')slots.forEach(s=>s.id&&limpiaSlot(s));
+ document.body.classList.toggle('fijo',vista==='canal'||vista==='multi');document.querySelectorAll('nav [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(vista==='canal'?antes:vista)));
+ vista==='guia'?guia():vista==='multi'?multi():vista==='radios'?buscaR():vista==='canal'?ficha():lista()}
+const ve=v=>{if(v==='canal'&&vista!=='canal')antes=vista;vista=v;pinta();scrollTo(0,0)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.v)ve(d.v);else if(d.f){filtro=d.f;lista()}
+ else if(d.h){if(d.h.startsWith('r:')){const id=d.h.slice(2),x=favR.find(y=>y.id===id);favR=x?favR.filter(y=>y.id!==id):[...favR,radio?.id===id?radio:radios.find(y=>y.id===id)];barraR()}else fav=fav.includes(d.h)?fav.filter(y=>y!==d.h):[...fav,d.h];
+  guarda();const si=fav.includes(d.h)||favR.some(y=>'r:'+y.id===d.h);document.querySelectorAll('.cor').forEach(c=>c.dataset.h===d.h&&c.setAttribute('aria-pressed',si));if(vista==='fav')lista()}
+ else if(d.r){radio?.id===d.r?cortaRadio():pon(favR.find(y=>y.id===d.r)||radios.find(y=>y.id===d.r))}
+ else if(d.z){$('zona').value=d.z;buscaR()}
+ else if('t'in d){if(A.webkitShowPlaybackTargetPicker)A.webkitShowPlaybackTargetPicker();else A.remote.prompt().catch(x=>{if(x.name!=='NotAllowedError'&&x.name!=='AbortError')avisaR('No encontré una tele en esta wifi')})}
+ else if(d.c){if(vista==='multi'){pone(d.c);cortaRadio();multi();scrollTo({top:0,behavior:'smooth'})}else{abierto=d.c;ve('canal')}}
+ else if(d.n){n=+d.n;multi()}
+ else if(d.a){sel=audio=+d.a;cortaRadio();multi()}
+ else if(d.s){sel=+d.s;multi();$('control').scrollIntoView({behavior:'smooth'})}
+ else if(d.q){tv[+d.q]=null;sel=+d.q;guarda();multi()}
+ else if(d.g){if(n===1)n=innerWidth<=600?2:4;else{const i=+d.g;if(i){[tv[0],tv[i]]=[tv[i],tv[0]];guarda()}n=1;sel=audio=0}multi()}
+ else if(d.x==='volver')ve(antes);else if(d.x==='sumar'){pone(abierto);ve('multi')}
+ else if(d.x==='fav'){fav=fav.includes(abierto)?fav.filter(y=>y!==abierto):[...fav,abierto];guarda();botonFav()}});
+let t;$('q').oninput=lista;$('zona').oninput=()=>{ciudad=null;clearTimeout(t);t=setTimeout(buscaR,400)};
+$('cerca').onclick=()=>{$('rres').innerHTML='<p class="nada">Buscando tu ubicación.</p>';if(!navigator.geolocation){$('rres').innerHTML='<p class="nada">Este navegador no comparte la ubicación. Escribí tu ciudad.</p>';return}navigator.geolocation.getCurrentPosition(p=>{$('zona').value='';ciudad={la:p.coords.latitude,lo:p.coords.longitude,n:'vos'};buscaR()},()=>{$('rres').innerHTML='<p class="nada">No tengo tu ubicación. Escribí tu ciudad arriba.</p>'},{timeout:10000,maximumAge:6e5})};
+addEventListener('resize',()=>{if(vista==='multi')multi()});
+const reloj=()=>{$('hh').textContent=f(ahoraAR().min)};reloj();setInterval(reloj,15000);
+pinta();vivos();setInterval(vivos,6e5);
+}
+</script></body></html>
