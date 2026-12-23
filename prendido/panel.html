@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Prendido · panel privado · 2026-12-22 22:30 ARG -->
+<!-- Prendido · panel privado · 2026-12-22 23:30 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a0b0e"><title>Panel de Prendido</title><link rel="icon" href="icono.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,100..900&display=swap">
 <style>
@@ -17,12 +17,14 @@ button,input{font:inherit;color:inherit;min-height:56px;border-radius:28px;borde
 ol{list-style:none;padding:0;margin-top:10px}li{padding:11px 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-weight:600}li small{font-weight:500}li u{grid-column:1/-1;height:6px;border-radius:3px;background:linear-gradient(90deg,#ff4a30,#ff9a80) 0/var(--h) 100% no-repeat #ffffff1f}
 form{display:grid;gap:12px;margin-top:18px}
 </style></head><body><main><div class="top"><h1>Panel de Prendido</h1></div><div id="z"><p>Cargando.</p></div></main>
-<script src="medir.js?v=1"></script>
+<script src="medir.js?v=2"></script>
 <script>
 const Z=document.getElementById('z'),esc=x=>String(x??'').replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';'),nf=new Intl.NumberFormat('es-AR',{maximumFractionDigits:1}),demo=!PRENDIDO.u||location.search.includes('demo');
 let dias=7,clave='';try{clave=localStorage.prendidoPanel||''}catch(e){}
+{const k=new URLSearchParams(location.hash.slice(1)).get('k');if(k){clave=k;try{localStorage.prendidoPanel=k}catch(e){}}}
 const guarda=()=>{try{localStorage.prendidoPanel=clave}catch(e){}};
 const hh=h=>String(h).padStart(2,'0')+' h',fe=(d,o)=>new Intl.DateTimeFormat('es-AR',{timeZone:'UTC',...o}).format(new Date(d+'T12:00:00Z')).replace(/[.,]/g,'');
+if(!demo&&!clave)setTimeout(()=>pide());
 function ejemplo(){const C=[2,1,1,0,0,1,4,9,14,15,17,16,14,12,11,10,12,15,19,24,29,33,26,12],L=[['canal','Luzu TV',30],['canal','Olga',26],['canal','Urbana Play',19],['radio','La 100',13],['canal','TN',11],['radio','Radio Mitre',9],['canal','Gelatina',7],['radio','UNER FM',5]],hoy=new Date(Date.now()-108e5);
  return{estado:'ok',ahora:27,ahora_en:[{tipo:'canal',senal:'Luzu TV',n:9},{tipo:'radio',senal:'La 100',n:6},{tipo:'canal',senal:'TN',n:4}],dias:Array.from({length:dias},(_,i)=>({dia:new Date(hoy-(dias-1-i)*864e5).toISOString().slice(0,10),n:90+(i*37)%70})),horas:C.map((n,h)=>({h,n})),pico:{n:41,cuando:hoy.toISOString().slice(0,10)+' 21:00'},top:L.map(([tipo,senal,m])=>({tipo,senal,m:m*dias*22}))}}
 const tiempo=m=>m<60?`${m} min`:`${nf.format(Math.round(m/60))} h`;
@@ -32,10 +34,10 @@ function pinta(d){const H=Array.from({length:24},(_,h)=>+(d.horas.find(x=>x.h===
  <section><div class="r">${[[1,'Hoy'],[7,'7 días'],[30,'30 días']].map(([n,t])=>`<button data-d="${n}" aria-pressed="${n===dias}">${t}</button>`).join('')}</div>
  <div class="dos"><div><small>${dias===1?'Personas hoy':'Personas por día'}</small><b>${nf.format(dias===1?hoyN:Math.round(d.dias.reduce((a,x)=>a+x.n,0)/dias))}</b></div><div><small>Máximo a la vez</small><b>${d.pico?.n||0}</b>${d.pico?`<small>${fe(d.pico.cuando.slice(0,10),{day:'numeric',month:'numeric'})}, ${d.pico.cuando.slice(11,13)} h</small>`:''}</div></div></section>
  ${mh?`<section><h2>El horario más fuerte es a las ${mj}</h2><p>${dias===1?'Personas de hoy':'Promedio de personas por día'} en cada hora: ${nf.format(mh)} en la más alta.</p><div class="b" aria-hidden="true">${H.map((v,h)=>barra(v,mh,h===mj,hh(h)+': '+nf.format(v))).join('')}</div><div class="e"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div></section>`:''}
- <section><h2>Lo más visto y escuchado</h2><p>Tiempo sumado de todas las personas.</p>${d.top.length?`<ol>${d.top.map(x=>`<li><span>${esc(x.senal)} <small>${x.tipo==='radio'?'Radio':'Canal'}</small></span><span>${tiempo(+x.m)}</span><u style="--h:${x.m/mt*100}%"></u></li>`).join('')}</ol>`:'<p>Todavía no hay datos.</p>'}</section>
+ <section><h2>Lo más visto y escuchado</h2><p>Tiempo sumado de todas las personas.</p>${d.top.length?`<ol>${d.top.map(x=>`<li><span>${esc(x.senal)} <small>${x.tipo==='radio'?'Radio':'Canal'}</small></span><span>${tiempo(+x.m)}</span><u style="--h:${x.m/mt*100}%"></u></li>`).join('')}</ol>`:'<p>Todavía no hay datos. Aparecen cuando alguien abre un canal o una radio.</p>'}</section>
  ${dias>1?`<section><h2>Personas por día</h2><div class="b" aria-hidden="true">${d.dias.map(x=>barra(x.n,md,x.n===md,fe(x.dia,{weekday:'short',day:'numeric'})+': '+x.n)).join('')}</div><div class="e"><span>${d.dias[0]?fe(d.dias[0].dia,{weekday:'short',day:'numeric'}):''}</span><span>${d.dias.length?fe(d.dias.at(-1).dia,{weekday:'short',day:'numeric'}):''}</span></div></section>`:''}`}
-function pide(nueva,m=''){Z.innerHTML=`<section><h2>${nueva?'Elegí la clave de tu panel':'Tu clave'}</h2><p>${nueva?'Mínimo 10 caracteres. Se elige una sola vez, así que anotala.':'Queda guardada en este celular.'}</p><form><input type="password" autocomplete="${nueva?'new':'current'}-password" aria-label="Clave" required ${nueva?'minlength="10"':''}><button class="pri">${nueva?'Guardar clave':'Entrar'}</button></form><p role="alert">${m}</p></section>`;
- Z.querySelector('form').onsubmit=async e=>{e.preventDefault();clave=Z.querySelector('input').value;try{if(nueva&&!await(await prendidoRPC('prendido_crea_clave',{k:clave})).json())return pide(false,'Ya había una clave elegida. Usá esa.');guarda();trae()}catch(x){pide(nueva,'No hay conexión. Probá de nuevo.')}}}
-async function trae(){if(demo)return pinta(ejemplo());try{const r=await prendidoRPC('prendido_panel',{k:clave,dias});if(!r.ok)throw 0;const d=await r.json();d.estado==='ok'?pinta(d):d.estado==='sin_clave'?pide(true):d.estado==='espera'?pide(false,'Demasiados intentos. Esperá 10 minutos.'):pide(false,clave?'La clave no es correcta.':'')}catch(e){if(!Z.querySelector('.ya'))Z.innerHTML='<p>No pude traer los datos. Probá de nuevo en un rato.</p>'}}
+function pide(m=''){Z.innerHTML=`<section><h2>Tu clave</h2><p>Abrí el panel con tu link privado o pegá la clave. Queda guardada en este celular.</p><form><input type="password" autocomplete="current-password" aria-label="Clave" required><button class="pri">Entrar</button></form><p role="alert">${m}</p></section>`;
+ Z.querySelector('form').onsubmit=e=>{e.preventDefault();clave=Z.querySelector('input').value.trim();guarda();trae()}}
+async function trae(){if(demo)return pinta(ejemplo());if(!clave)return;try{const r=await prendidoRPC('prendido_panel',{k:clave,dias});if(!r.ok)throw 0;const d=await r.json();d.estado==='ok'?pinta(d):d.estado==='espera'?pide('Demasiados intentos. Esperá 10 minutos.'):pide(clave?'La clave no es correcta.':'')}catch(e){if(!Z.querySelector('.ya'))Z.innerHTML='<p>No pude traer los datos. Probá de nuevo en un rato.</p>'}}
 Z.onclick=e=>{const b=e.target.closest('[data-d]');if(b){dias=+b.dataset.d;trae()}};trae();setInterval(()=>{if(!document.hidden&&Z.querySelector('.ya'))trae()},60000);
 </script></body></html>
