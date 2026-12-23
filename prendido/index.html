@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-22 23:30 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-22 23:36 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
@@ -532,8 +532,8 @@ function pintaClima(){pintaTab();const b=$('clima');b.hidden=!aju.clima;$('clima
  if(!casa){b.innerHTML='<span>Ver clima</span>';b.setAttribute('aria-label','Elegir ciudad para ver el clima');return}
  if(!cl||clDe!==casa.la+','+casa.lo){b.innerHTML='<span>Clima</span>';b.setAttribute('aria-label','Cargando el clima');return}
  const mm=cl.p>=70?` ${mmT(cl.mm)} mm`:'';
- b.innerHTML=`<span><b>${cl.t}°</b><span class="ll" style="display:inline">${GOTA}${cl.p}%</span></span><span>${cl.M}°/${cl.m}°${mm}</span>`;
- b.setAttribute('aria-label',`${casa.n}: ${cl.t} grados, máxima ${cl.M}, mínima ${cl.m}, lluvia ${cl.p} por ciento${mm?', se esperan'+mm:''}`);b.title=casa.n}
+ b.innerHTML=`<span><b>${cl.t}°</b><span class="ll" style="display:inline">${GOTA}${cl.p}%</span></span><span>${cl.m}°/${cl.M}°${mm}</span>`;
+ b.setAttribute('aria-label',`${casa.n}: ${cl.t} grados, mínima ${cl.m}, máxima ${cl.M}, lluvia ${cl.p} por ciento${mm?', se esperan'+mm:''}`);b.title=casa.n}
 const OM='timezone=America%2FArgentina%2FBuenos_Aires',MOD=[['gem_seamless','GEM','Canadá'],['ecmwf_ifs025','ECMWF','Europa'],['gfs_seamless','GFS','Estados Unidos'],['icon_seamless','ICON','Alemania'],['meteofrance_seamless','Météo-France','Francia'],['ukmo_seamless','UKMO','Reino Unido'],['jma_seamless','JMA','Japón'],['cma_grapes_global','CMA','China']];
 const pide=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(r.status);return r.json()};
 const num=x=>Number.isFinite(x),mmT=x=>x<.1?'0':x<10?String(Math.round(x*10)/10).replace('.',','):String(Math.round(x));
@@ -582,7 +582,7 @@ function pintaTab(){const T=$('tiempo');if(vista!=='clima')return;
  uvA=ah.is_day?hr.uv_index?.[i0]:0,uvP=prox(hr.uv_index),stP=prox(hr.apparent_temperature),dT=Math.round(ah.apparent_temperature)-Math.round(ah.temperature_2m),pA=i0>=3?hr.pressure_msl?.[i0-3]:NaN,dP=ah.pressure_msl-pA,
  falta=hr.time.reduce((a,t,i)=>i>=i0&&t.slice(0,10)===hoyF&&num(hr.precipitation[i])?a+hr.precipitation[i]:a,0),HH=hr.time.slice(i0,i0+24).map((t,j)=>({h:j?t.slice(11,13)+' h':'Ahora',c:hr.weather_code[i0+j],d:hr.is_day?.[i0+j]??1,t:hr.temperature_2m[i0+j],p:hr.precipitation_probability[i0+j]||0,q:hr.precipitation[i0+j]||0})),tope=fu?Math.max(5,cl.mm,...to)*1.05:1,pos=x=>(x/tope*100).toFixed(1)+'%',
  li=x=>`<li><span>${x.n}, ${x.pa}</span><b>${mmT(x.mm)} mm</b><small>${x.pt?`Acertó si llovía ${x.pt.ok} de ${x.pt.n} días. Error medio: ${mmT(x.pt.e)} mm`:'Sin historial suficiente'}</small></li>`,cj=(t,k,i,b,p='',ex='')=>`<div class="caja k-${k}"><h3>${icc(i)}${t}</h3>${b}${ex}${p?`<p>${p}</p>`:''}</div>`;
- T.innerHTML=`<div class="hoyC"><h2>${esc(casa.n)}</h2><div class="tg">${cl.t}<sup>°</sup></div><div class="pie2"><p>${WMO(ah.weather_code)[0]}</p><p>Máx ${cl.M}°, mín ${cl.m}°</p></div></div>
+ T.innerHTML=`<div class="hoyC"><h2>${esc(casa.n)}</h2><div class="tg">${cl.t}<sup>°</sup></div><div class="pie2"><p>${WMO(ah.weather_code)[0]}</p><p>Mín ${cl.m}°, máx ${cl.M}°</p></div></div>
  <div class="div"><h3>Próximas horas</h3><div class="horasC" tabindex="0" aria-label="Próximas 24 horas"><div class="hz"><div>${HH.map(x=>`<span>${x.h}${wi(x.c,x.d)}</span>`).join('')}</div>${curva(HH.map(x=>x.t))}<div>${HH.map(x=>`<span class="v">${x.p>=10?x.p+'%':''}${x.p>=70&&x.q>=.1?`<br>${mmT(x.q)} mm`:''}</span>`).join('')}</div></div></div></div>
  <div class="caja k-azul"><h3>${icc('gotas')}Lluvia de hoy</h3><div class="llu"><b>${mmT(cl.mm)}<small>mm en todo el día</small></b><span>${cl.p}%</span></div><p class="falta">De ahora a medianoche: ${falta>=.1?mmT(falta)+' mm':'sin lluvia prevista'}.</p>${fu?`<div class="esc" aria-hidden="true">${to.map(x=>`<i style="left:${pos(x)}"></i>`).join('')}<i class="yo" style="left:${pos(cl.mm)}"></i></div><div class="pts"><span>${mmT(Math.min(...to))} mm</span><span>${fu.length} fuentes</span><span>${mmT(Math.max(...to))} mm</span></div>`:`<p style="margin-top:10px">${cl.listo?'Hoy no pude comparar las otras fuentes.':'Comparando las otras fuentes.'}</p>`}${mj?`<p>${mj.n}, de ${mj.pa}, es la que más acierta en tu zona. Hoy dice ${mmT(mj.mm)} mm.</p>`:''}</div>
  <div class="div"><h3>Próximos 7 días</h3>${ds.map((x,i)=>`<div class="dia"><span>${dn(x.f,i)}</span>${wi(x.c)}<span class="ag">${x.p>=10?x.p+'%':''}${x.p>=70?`<br>${mmT(x.mm)} mm`:''}</span><span class="rg">${x.m}°<u style="--a:${(x.m-mn)/an*100}%;--b:${(mx-x.M)/an*100}%"></u>${x.M}°</span></div>`).join('')}</div>
