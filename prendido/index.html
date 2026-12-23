@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 01:05 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 01:20 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
@@ -315,7 +315,7 @@ body.llena{background:#000!important}.llena header,.llena .abajo,.llena #suena,.
 .llena #cont{container-type:normal!important;margin:0!important;overflow:hidden}.llena #multi>:not(.cuadros),.llena .cuadro:not(.full){display:none!important}
 .cuadro.full{position:fixed;z-index:20;left:0;top:0;width:100vw;width:100dvw;height:100vh;height:100dvh;display:flex;background:#000;border-radius:0;outline:0;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 #multi .cuadros .cuadro.full .video{flex:1;min-width:0;width:auto;height:100%;aspect-ratio:auto;margin:0;background:#000}
-#multi .full .ren{flex:none;width:68px;height:100%;padding:0;justify-content:center;background:#000}#multi .full :is(.nombre,.pie button:not([data-g])){display:none}#multi .full .pie button{width:62px;height:62px;font-size:13px}
+#multi .full .ren{flex:none;width:68px;height:100%;padding:0;justify-content:center;background:#000}#multi .full :is(.nombre,.pie button:not([data-g])){display:none}#multi .full .pie,#multi .full .pie button{width:100%;height:100%}#multi .full .pie button{font-size:13px;border-radius:0;background:#0d0f13}#multi .full .pie button:hover{background:#ffffff2b}
 @media(orientation:portrait) and (max-width:600px){.cuadro.full{left:100vw;left:100dvw;width:100vh;width:100dvh;height:100vw;height:100dvw;transform:rotate(90deg);transform-origin:0 0;padding-left:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-bottom,0px)}}
 /* Computadora y tableta: ajustes y pestañas centrados */
 @media(min-width:601px){.aviso{text-align:center}#ajustes{padding-left:max(0px,calc((100% - 760px)/2));padding-right:max(0px,calc((100% - 760px)/2));scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}#ajustes strong,#ajustes p{text-align:center}#ajustes .llave,#ajustes .llave span{text-align:left}}
@@ -461,8 +461,14 @@ const botonFav=()=>{const b=$('canal').querySelector('[data-x=fav]');if(b)b.text
 // Pantalla completa sin recargar el video. En iPhone la web no puede pedirla al sistema, así que ocupa todo el alto y ancho disponibles
 let grande=-1;
 function agranda(i){if(i===grande)return;const sale=i<0;grande=i;document.body.classList.toggle('llena',!sale);slots.forEach((s,j)=>{s.e.classList.toggle('full',j===i);if(j!==i&&s.o)try{if(!sale){s.andaba=s.o.p?.getPlayerState?.()===1;s.o.p?.pauseVideo?.()}else if(s.andaba){s.andaba=false;s.o.p?.playVideo?.()}}catch(e){}});
- const d=document;try{if(sale){if(d.fullscreenElement)d.exitFullscreen()?.catch?.(()=>{})}else d.documentElement.requestFullscreen?.({navigationUI:'hide'})?.then?.(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})}catch(e){}}
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&grande>=0){agranda(-1);if(vista==='multi')multi()}});
+ sincFS()}
+// El navegador tarda en entrar y salir: se hace un paso por vez y, al terminar, se compara con lo último que se tocó
+let fsOcupado=false;
+async function sincFS(){if(fsOcupado)return;const d=document,r=d.documentElement;if(!r.requestFullscreen)return;fsOcupado=true;
+ try{for(let k=0;k<6;k++){const quiere=grande>=0,esta=d.fullscreenElement===r;if(quiere===esta||(!quiere&&!d.fullscreenElement))break;
+  if(quiere){if(d.fullscreenElement)break;await r.requestFullscreen({navigationUI:'hide'});try{await screen.orientation?.lock?.('landscape')}catch(e){}}else await d.exitFullscreen()}}catch(e){}
+ fsOcupado=false}
+document.addEventListener('fullscreenchange',()=>{if(fsOcupado)return;if(!document.fullscreenElement&&grande>=0){agranda(-1);if(vista==='multi')multi()}else sincFS()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&grande>=0){agranda(-1);multi()}});
 const ICM={Sonando:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/>',Escuchar:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M4 3.5l16 17"/>',Agrandar:'<path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/>',Achicar:'<path d="M20 10h-6V4M14 10l6-6M4 14h6v6M10 14l-6 6"/>',Cambiar:'<path d="M4 8.5h15M15.5 5l3.5 3.5L15.5 12M20 15.5H5M8.5 12L5 15.5 8.5 19"/>'};
 const boton=(b,t)=>{if(b.title===t)return;b.title=t;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICM[t]}</svg><span>${t}</span>`};
