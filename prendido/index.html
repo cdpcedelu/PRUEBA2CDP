@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-22 21:15 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-22 21:13 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
@@ -38,7 +38,7 @@ header nav button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
 .filtros{display:flex;gap:8px;overflow-x:auto;padding:12px 20px}
 .filtros button{flex:none;padding:0 16px;border:1px solid var(--line);border-radius:8px}
 .filtros button[aria-pressed=true]{background:var(--line);border-color:var(--soft);font-weight:700}
-.grilla{overflow-x:auto;position:relative;border-block:1px solid var(--line);scroll-behavior:smooth}
+.grilla{overflow-x:auto;position:relative;border-block:1px solid var(--line)}
 .lienzo{position:relative;width:calc(var(--ch) + 1080px*2.4);--ch:148px}
 .fila,.horas{display:flex;border-bottom:1px solid var(--line);height:72px}
 .horas{height:34px;font-size:14px;color:var(--soft)}
@@ -143,6 +143,26 @@ h2{font-size:20px;margin:22px 0 10px}
 .nombre{margin:0;padding:8px 14px 0;font-weight:700}
 .reloj{margin-left:auto;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 footer{max-width:760px;margin:auto;padding:20px 18px;color:var(--soft);font-size:13px}footer a{color:inherit}
+
+/* Letra más grande */
+body{font-size:18px}.aviso,.barra p,footer{font-size:16px}.pista button{font-size:17px}.pista small,.canal small,.horas,.lista em,.control small{font-size:15px}.lista b,.nombre{font-size:20px}.lista i,.sub{font-size:17px}.pie button{font-size:17px}
+@media(max-width:600px){
+ body{font-size:20px}h1{font-size:34px}.reloj{font-size:26px}
+ .aviso,.barra p{font-size:17px;line-height:1.4}footer{font-size:16px}
+ .busca input,.filtros button{font-size:20px}.busca input{height:58px;border-radius:29px}.filtros button{min-height:52px}
+ .lista button:not(.cor){min-height:96px;gap:0 14px;padding:10px 6px 10px 16px}
+ .lista b{font-size:23px;line-height:1.2}.lista i{font-size:19px;margin-top:2px}.radio .ir em{display:none}.radio .ir.on i{color:var(--live);font-weight:700}.lista em{font-size:17px}
+ .mini{width:112px}.lista .av{width:62px;height:62px}.cor svg{width:32px;height:32px}
+ .tit{font-size:27px;line-height:1.15}.sub{font-size:19px}.cerca,.gordos button,.gordos a,.falla a{font-size:21px;min-height:66px;border-radius:33px}
+ .cab h2{font-size:28px}.cab button{font-size:20px}.dato strong{font-size:29px}.dato p{font-size:20px}
+ .nombre{font-size:22px}.pie{display:grid;grid-template-columns:1fr 1fr}.pie button{font-size:19px;min-height:54px}.barra button[data-n]{font-size:22px}
+ #multi h2{font-size:26px}.control button{font-size:23px;min-height:76px}.control small{font-size:18px}
+ .lienzo{--ch:136px}.canal{font-size:18px}.canal small,.pista small,.horas{font-size:16px}.pista button{font-size:19px}.fila{height:88px}.horas{height:40px}
+ #suena b{font-size:20px}#suena div small{font-size:17px}#suena{gap:6px}
+ .abajo button{font-size:15px;min-height:66px}.abajo svg{width:28px;height:28px}.abajo{left:6px;right:6px}#suena{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}body.conradio{padding-bottom:calc(196px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:380px){.abajo button{font-size:13px}.mini{width:96px}.lista b{font-size:21px}}
 </style></head><body>
 <header><h1>Prendido</h1><nav aria-label="Vistas"><button data-v="ahora">Ahora</button><button data-v="guia">Guía</button><button data-v="multi">Multipantalla</button><button data-v="radios">Radios</button><button data-v="fav">Favoritos</button></nav><span class="reloj" id="hh"></span></header>
 <p class="aviso" id="aviso">Buscando quién está en vivo.</p>
@@ -197,7 +217,7 @@ try{const s=JSON.parse(localStorage.prendidoReal||'{}');if(Array.isArray(s.fav))
 const guarda=()=>{try{localStorage.prendidoReal=JSON.stringify({fav,favR,tv})}catch(e){}};
 const C=id=>canales.find(c=>c.id===id);
 const mini=c=>`<img class="mini" loading="lazy" alt="" src="https://i.ytimg.com/vi/${c.v}/mqdefault${c.vivo?'_live':''}.jpg">`;
-const desc=c=>{const p=prog(c);return p?p[2]:c.vivo?'Transmitiendo ahora':'Fuera del aire'};
+const desc=c=>{const p=prog(c);return p?p[2]:c.vivo?'En vivo ahora':'Fuera del aire'};
 const cor=(k,si,nom)=>`<button class="cor" data-h="${esc(k)}" aria-pressed="${si}" aria-label="${si?'Quitar de favoritos':'Guardar en favoritos'}: ${esc(nom)}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg></button>`;
 const filaC=c=>`<li class="radio" style="--c:${c.c}"><button class="ir ${c.vivo?'on':''}" data-c="${c.id}">${mini(c)}<span><b>${esc(c.n)}</b><i>${esc(desc(c))}</i></span><em>${c.vivo?'En vivo':c.t}</em></button>${cor(c.id,fav.includes(c.id),c.n)}</li>`;
 
@@ -227,7 +247,7 @@ let unico=null;
 function ficha(){
  const c=C(abierto);if(!c)return;
  $('canal').style.setProperty('--c',c.c);
- $('canal').innerHTML=`<div class="cab"><button data-x="volver">Volver</button><h2>${esc(c.n)}</h2></div><div class="video"></div><div class="dato"><strong>${esc(desc(c))}</strong><p>${c.vivo?'En vivo':'Lo último que transmitió'}</p></div><div class="gordos"><button class="pri" data-x="sumar">Sumar a multipantalla</button><a href="${enlace(c)}" target="_blank" rel="noopener">Ver en la tele desde YouTube</a><button data-x="fav"></button></div>`;
+ $('canal').innerHTML=`<div class="cab"><button data-x="volver">Volver</button><h2>${esc(c.n)}</h2></div><div class="video"></div><div class="dato"><strong>${esc(desc(c))}</strong><p>${c.vivo?(prog(c)?'En vivo':c.t):'Lo último que transmitió'}</p></div><div class="gordos"><button class="pri" data-x="sumar">Sumar a multipantalla</button><a href="${enlace(c)}" target="_blank" rel="noopener">Ver en la tele desde YouTube</a><button data-x="fav"></button></div>`;
  botonFav();cortaRadio();suelta(unico);const caja=$('canal').querySelector('.video');reproduce(caja,c,{auto:true,mudo:()=>false}).then(o=>{if(vista==='canal'&&abierto===c.id)unico=o;else suelta(o)});
 }
 const botonFav=()=>{const b=$('canal').querySelector('[data-x=fav]');if(b)b.textContent=fav.includes(abierto)?'Quitar de favoritos':'Guardar en favoritos'};
