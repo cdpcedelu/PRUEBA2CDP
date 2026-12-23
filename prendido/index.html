@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 01:00 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-22 22:45 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
@@ -231,6 +231,8 @@ body header{border-bottom:1px solid #ffffff1f}body .abajo,body #suena{border-col
 body header:has(#ajustes:not([hidden])){background:#07080aeb}
 .abajo button[aria-pressed=true]{background:#ffffff33}
 @media (prefers-reduced-transparency:reduce){body header,body .abajo,body #suena{background:#07080a!important}}
+.priv{display:inline-flex;align-items:center;min-height:48px;color:var(--ink)!important;font-size:19px;font-weight:700}
+#acepta{display:flex;align-items:center;gap:14px;max-width:760px;margin:12px auto 0;padding:12px 16px;width:calc(100% - 24px);border-radius:24px;background:#07080a99;border:1px solid #ffffff2e}#acepta p{margin:0;flex:1;font-size:17px;line-height:1.35}#acepta a{color:inherit;font-weight:700}#acepta button{flex:none;min-height:52px;padding:0 18px;border-radius:26px;background:#fff;color:#07080a;font-size:17px;font-weight:700}
 </style></head><body>
 <header><h1 aria-label="Prendido"><svg viewBox="-58 -72 416 372" aria-hidden="true"><path d="M0.0 300.0V0.0H202.4Q231.9 0.0 253.9 12.9Q275.9 25.8 288.1 48.6Q300.3 71.5 300.3 101.7Q300.3 132.5 287.8 155.6Q275.4 178.8 253.2 191.5Q231.1 204.2 201.8 204.2H92.6V300.0ZM92.6 136.6H175.5Q192.9 136.6 201.8 127.8Q210.6 118.9 210.6 102.3Q210.6 90.9 206.7 83.4Q202.8 75.8 195.0 71.9Q187.3 68.0 175.5 68.0H92.6Z" fill="currentColor"/><path d="M-26 92V40C-26 -30 20 -58 150 -58S326 -30 326 40V92" fill="none" stroke="var(--live)" stroke-width="24" stroke-linecap="round"/><rect x="-56" y="58" width="50" height="92" rx="23" fill="var(--live)"/><rect x="306" y="58" width="50" height="92" rx="23" fill="var(--live)"/></svg><span aria-hidden="true">rendido</span></h1><nav aria-label="Vistas"><button data-v="ahora">Ahora</button><button data-v="guia">Guía</button><button data-v="multi">Multipantalla</button><button data-v="radios">Radios</button><button data-v="fav">Favoritos</button><button data-v="clima">Clima</button></nav><button id="clima" hidden></button><span class="reloj" id="hh"></span><button id="aj" aria-expanded="false" aria-controls="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
 <div id="ajustes" hidden><strong>Color de fondo</strong><div class="tonos" id="tonos" role="group" aria-label="Color de fondo"></div>
@@ -238,8 +240,10 @@ body header:has(#ajustes:not([hidden])){background:#07080aeb}
 <strong>Tu ciudad</strong><p id="casaT"></p><button class="cerca" id="casaG">Usar mi ubicación</button><div class="busca"><input id="casaQ" type="search" autocomplete="off" placeholder="O escribí tu ciudad" aria-label="Escribí tu ciudad"></div><div id="casaR"></div>
 <strong>Clima</strong><button class="llave" id="verC" role="switch" aria-checked="true"><span>Mostrar el clima al lado de la hora</span><i aria-hidden="true"></i></button><p id="climaT"></p>
 <strong>Avisos de favoritos</strong><button class="llave" id="avisos" role="switch" aria-checked="false"><span>Avisarme cuando un canal favorito empiece</span><i aria-hidden="true"></i></button><p id="avisosT">Por ahora funcionan solo con Prendido abierto.</p>
-<strong>Agregar a la pantalla de inicio</strong><p>Prendido queda como una app más, con su ícono. ¿Qué celular tenés?</p><div class="opc dos" id="cel" role="group" aria-label="Qué celular tenés"><button data-cel="android" aria-pressed="false">Android</button><button data-cel="ios" aria-pressed="false">iPhone</button></div><div id="celR" aria-live="polite"></div></div></header>
+<strong>Agregar a la pantalla de inicio</strong><p>Prendido queda como una app más, con su ícono. ¿Qué celular tenés?</p><div class="opc dos" id="cel" role="group" aria-label="Qué celular tenés"><button data-cel="android" aria-pressed="false">Android</button><button data-cel="ios" aria-pressed="false">iPhone</button></div><div id="celR" aria-live="polite"></div>
+<strong>Privacidad</strong><p><a class="priv" href="privacidad.html">Privacidad y términos</a></p></div></header>
 <div id="cont">
+<div id="acepta" hidden><p>Al usar Prendido aceptás la <a href="privacidad.html">política de privacidad y los términos</a>, incluidos los de YouTube.</p><button>Entendido</button></div>
 <p class="aviso" id="aviso" role="status">Buscando quién está en vivo.</p>
 <section id="ahora"><div class="busca"><input id="q" type="search" placeholder="Buscar canal" aria-label="Buscar canal"></div><div class="filtros" id="chips"></div><ul class="lista" id="lista"></ul></section>
 <section id="canal" hidden></section>
@@ -247,7 +251,7 @@ body header:has(#ajustes:not([hidden])){background:#07080aeb}
 <main id="guia" hidden><div class="grilla" id="grilla" tabindex="0" aria-label="Grilla horaria"><div class="lienzo" id="lienzo"></div></div></main>
 <section id="multi" hidden><div class="barra" id="barra"><button data-n="1">1</button><button data-n="2">2</button><button data-n="4" id="cuatro">4</button><p>Elegí un cuadro y después un canal. Tocá play en cada video. Suena uno solo.</p></div><div class="cuadros" id="cuadros"></div><h2>Cambiar de canal</h2><div class="control" id="control"></div></section>
 <section id="radios" hidden><div class="busca"><input id="zona" type="search" autocomplete="off" placeholder="Ciudad, radio o frecuencia" aria-label="Buscar radios"></div><button class="cerca" id="cerca">Radios cerca de mí</button><div id="rres"></div></section>
-<footer>Versión de prueba. Los videos son de <a href="https://www.youtube.com/t/terms">YouTube</a> y se rigen por sus términos; al verlos, Google recibe datos según su <a href="https://policies.google.com/privacy">política de privacidad</a>. Radios: <a href="https://www.radio-browser.info">Radio Browser</a>. Vivos: catálogo abierto <a href="https://github.com/simpleproducts/live-channels">live-channels</a>. Tus favoritos quedan solo en este equipo.</footer>
+<footer><a class="priv" href="privacidad.html">Privacidad y términos</a><br>Versión de prueba. Los videos son de <a href="https://www.youtube.com/t/terms">YouTube</a> y se rigen por sus términos; al verlos, Google recibe datos según su <a href="https://policies.google.com/privacy">política de privacidad</a>. Radios: <a href="https://www.radio-browser.info">Radio Browser</a>. Vivos: catálogo abierto <a href="https://github.com/simpleproducts/live-channels">live-channels</a>. Tus favoritos quedan solo en este equipo.</footer>
 </div>
 <div id="suena" hidden></div><audio id="audio" preload="none"></audio>
 <nav class="abajo" id="abajo" aria-label="Secciones">
@@ -404,6 +408,7 @@ async function pon(x){
  refresca()}
 function cortaRadio(){if(!radio)return;radio=null;clearTimeout(espera);hls?.destroy();hls=null;A.pause();A.removeAttribute('src');A.load();barraR();refresca()}
 A.onplaying=()=>radio&&avisaR('Suena ahora');A.onerror=()=>radio&&A.getAttribute('src')&&avisaR('No se pudo reproducir');
+window.prendidoQue=()=>{if(radio&&estadoR==='Suena ahora')return['radio',radio.n];const i=vista==='canal'?abierto:vista==='multi'?tv[audio]:null,c=i&&canales.find(x=>x.id===i);return c?['canal',c.n]:[null,null]};
 function callaVideos(){for(const o of[unico,...slots.map(s=>s.o)])try{o?.p?.pauseVideo?.()}catch(e){}}
 const refresca=()=>{if(vista==='radios')$('rres').querySelectorAll('.ir').forEach(b=>{const y=b.dataset.r===radio?.id;b.classList.toggle('on',y);b.querySelector('em').textContent=y?'Suena':''});else if(vista==='fav')lista()};
 function barraR(){const x=radio;$('suena').hidden=!x;document.body.classList.toggle('conradio',!!x);if(!x)return;
@@ -513,6 +518,7 @@ function pintaTab(){const T=$('tiempo');if(vista!=='clima')return;
  <p class="pf">Datos de <a href="https://open-meteo.com" style="color:inherit">Open-Meteo</a> y los servicios meteorológicos de cada país. Íconos: <a href="https://github.com/basmilius/meteocons" style="color:inherit">Meteocons</a>.</p>`;
  const hc=T.querySelector('.horasC');if(hc)hc.scrollLeft=sx}
 $('tiempo').onclick=e=>{const b=e.target.closest('[data-cu]');if(!b)return;if($('ajustes').hidden)$('aj').click();if(b.dataset.cu==='gps')$('casaG').click();$('casaQ').scrollIntoView({block:'center'});if(b.dataset.cu==='txt')$('casaQ').focus()};
+try{$('acepta').hidden=localStorage.prendidoAcepta==='1'}catch(e){}$('acepta').querySelector('button').onclick=()=>{$('acepta').hidden=true;try{localStorage.prendidoAcepta='1'}catch(e){}};
 $('verC').onclick=()=>{aju.clima=!aju.clima;guardaAju();traeClima()};
 $('clima').onclick=()=>{if(casa){if(!$('ajustes').hidden)$('aj').click();ve('clima')}else{if($('ajustes').hidden)$('aj').click();$('casaG').scrollIntoView({block:'center'})}};
 setInterval(traeClima,9e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)traeClima()});
@@ -536,4 +542,5 @@ pintaAju();traeClima();
 const reloj=()=>{$('hh').textContent=f(ahoraAR().min)};reloj();setInterval(reloj,15000);
 pinta();vivos();setInterval(vivos,6e5);
 }
-</script></body></html>
+</script><script src="medir.js?v=1" defer></script>
+</body></html>
