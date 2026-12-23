@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-22 23:36 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-22 23:58 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
@@ -197,7 +197,7 @@ body.tclima{--s1:#163f73;--s2:#2b69a5;--s3:#457fb3}
 .opc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:760px}.opc button{min-height:60px;border-radius:20px;border:2px solid #ffffff4d;font-weight:700}.opc [data-l=chica]{font-size:16px}.opc [data-l=normal]{font-size:20px}.opc [data-l=grande]{font-size:25px}.opc [aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
 #ajustes .cerca{width:100%;max-width:760px;margin:0}#ajustes .busca{padding:10px 0 0;max-width:760px}#casaR button{display:block;width:100%;text-align:left;min-height:56px;font-size:19px;font-weight:600;border-bottom:1px solid #ffffff2b;padding:6px 4px}
 .llave{display:flex;align-items:center;gap:14px;width:100%;max-width:760px;text-align:left;font-size:19px;min-height:60px;padding:0;margin-bottom:6px}.llave span{flex:1;line-height:1.25}.llave i{flex:none;width:62px;height:36px;border-radius:18px;background:#ffffff33;position:relative}.llave i::after{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:#fff;left:4px;top:4px;transition:left .15s}.llave[aria-checked=true] i{background:#35b36b}.llave[aria-checked=true] i::after{left:30px}
-:root[data-letra=chica] :is(#ahora,#canal,#guia,#multi,#radios,#tiempo,.aviso,footer){zoom:.86}:root[data-letra=grande] :is(#ahora,#canal,#guia,#multi,#radios,#tiempo,.aviso,footer){zoom:1.16}
+:root[data-letra=chica] :is(#ahora,#canal,#guia,#multi h2,#control,#radios,#tiempo,.aviso,footer){zoom:.86}:root[data-letra=grande] :is(#ahora,#canal,#guia,#multi h2,#control,#radios,#tiempo,.aviso,footer){zoom:1.16}
 /* Letra más grande */
 body{font-size:18px}.aviso,.barra p,footer{font-size:16px}.pista button{font-size:17px}.pista small,.canal small,.horas,.lista em,.control small{font-size:15px}.lista b,.nombre{font-size:20px}.lista i,.sub{font-size:17px}.pie button{font-size:17px}
 @media(max-width:600px){
@@ -274,14 +274,35 @@ body.fijo header{top:0}body.fijo #cont{margin-top:8px}
  #ajustes{max-height:calc(100dvh - 90px)}
  .aviso{padding:6px 16px;font-size:14px;background:none}
  #multi{padding:4px 8px 16px}.barra{margin-bottom:8px}.barra button{min-height:40px}.barra p{font-size:14px}.cuadros{gap:8px}
- .nombre{padding:5px 10px 0;font-size:16px}.pie{padding:2px 4px 4px}.pie button{min-height:42px;font-size:15px;padding:0 9px}
+ .nombre{padding:5px 10px 0;font-size:16px}
  .cuadros[style*="--cols:1"] .video,#canal .video{width:min(100%,calc((100dvh - 118px)*16/9));margin:0 auto}
- .fijo .aviso,.fijo .barra p{display:none}.cuadros:not([style*="--cols:1"]) .video{aspect-ratio:auto;height:min(28vw,max(200px,calc(100dvh - 194px)))}.pie{flex-wrap:nowrap}
+ .fijo .aviso,.fijo .barra p{display:none}
  .cab{padding:0 12px}.cab h2{font-size:20px}#suena{bottom:8px}
  .hoyC{padding:14px 0 16px!important}.hoyC .tg{font-size:96px!important}
 }
 @media(min-width:601px) and (max-width:900px){body header{gap:0 9px}header nav{flex:none}header nav button{flex:none;padding:0 9px;font-size:15px}body header h1{font-size:23px}}
 @media(min-width:601px) and (max-width:759px){body header{gap:0 8px;padding-left:14px}header nav button{padding:0 8px;font-size:15px}#clima span:last-child:not(:first-child){display:none}body header h1{font-size:21px}}
+/* Multi: nombre y botones en un solo renglón, y los dos videos enteros sin deslizar (YouTube pide 200 px de alto como mínimo) */
+#multi .ren{display:flex;align-items:center;gap:4px;height:42px;padding:0 4px 0 12px}
+#multi .nombre{flex:1;min-width:0;margin:0;padding:0;font-size:18px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#multi .pie{display:flex;flex:none;flex-wrap:nowrap;gap:4px;padding:0}
+#multi .pie button{flex:none;width:44px;height:34px;min-height:0;padding:0;border-radius:17px;display:grid;place-items:center;background:#ffffff1c}
+#multi .pie .son{background:var(--live)}
+.pie svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fijo:has(#multi:not([hidden])) #cont{container-type:size}
+@media(max-width:600px){
+ .fijo:has(#multi:not([hidden])) .aviso,#multi .barra p{display:none}
+ #multi{display:flex;flex-direction:column;padding:4px 8px 16px}#multi[hidden]{display:none}#multi .cuadros{gap:8px}
+ #multi .barra{margin-bottom:8px}#multi .barra button[data-n]{min-height:38px;border-radius:19px;font-size:19px}
+ #multi .cuadros[data-n="2"] .video{aspect-ratio:auto;height:max(200px,min(calc((100cqw - 16px)*.5625),calc((100cqh - 146px)/2)))}
+ @container (max-height:545px){#multi .ren{height:36px}#multi .pie button{height:32px}#multi .barra{order:1;margin:10px 0 0}#multi .cuadros[data-n="2"] .video{height:max(200px,min(calc((100cqw - 16px)*.5625),calc((100cqh - 88px)/2)))}#multi h2,#multi .control{order:2}}
+}
+@media(max-width:600px) and (max-height:700px){.fijo:has(#multi:not([hidden])) :is(header:not(:has(#ajustes:not([hidden]))),.abajo){height:62px;min-height:0}body.fijo:has(#multi:not([hidden])) .abajo button{height:48px;gap:1px;font-size:12px}.fijo:has(#multi:not([hidden])) .abajo svg{width:21px;height:21px}}
+@media(min-width:601px) and (max-height:520px){
+ #multi{display:flex;flex-direction:column}#multi[hidden]{display:none}#multi .ren{height:38px}#multi .barra button{min-height:34px}
+ #multi .cuadros[data-n="2"] .video{aspect-ratio:auto;height:max(200px,min(calc((100cqw - 24px)*.28125),calc(100cqh - 88px)))}
+ @container (max-height:287px){#multi .barra{order:1;margin:10px 0 0}#multi h2,#multi .control{order:2}#multi .cuadros[data-n="2"] .video{height:max(200px,min(calc((100cqw - 24px)*.28125),calc(100cqh - 46px)))}}
+}
 </style></head><body>
 <header><h1 aria-label="Prendido"><svg viewBox="-58 -72 416 372" aria-hidden="true"><path d="M0.0 300.0V0.0H202.4Q231.9 0.0 253.9 12.9Q275.9 25.8 288.1 48.6Q300.3 71.5 300.3 101.7Q300.3 132.5 287.8 155.6Q275.4 178.8 253.2 191.5Q231.1 204.2 201.8 204.2H92.6V300.0ZM92.6 136.6H175.5Q192.9 136.6 201.8 127.8Q210.6 118.9 210.6 102.3Q210.6 90.9 206.7 83.4Q202.8 75.8 195.0 71.9Q187.3 68.0 175.5 68.0H92.6Z" fill="currentColor"/><path d="M-26 92V40C-26 -30 20 -58 150 -58S326 -30 326 40V92" fill="none" stroke="var(--live)" stroke-width="24" stroke-linecap="round"/><rect x="-56" y="58" width="50" height="92" rx="23" fill="var(--live)"/><rect x="306" y="58" width="50" height="92" rx="23" fill="var(--live)"/></svg><span aria-hidden="true">rendido</span></h1><nav aria-label="Vistas"><button data-v="ahora">Ahora</button><button data-v="guia">Guía</button><button data-v="multi"><span class="lg">Multipantalla</span><span class="co">Multi</span></button><button data-v="radios">Radios</button><button data-v="fav"><span class="lg">Favoritos</span><span class="co">Favs</span></button><button data-v="clima">Clima</button></nav><button id="clima" hidden></button><span class="reloj" id="hh"></span><button id="aj" aria-expanded="false" aria-controls="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
 <div id="ajustes" hidden><strong>Color de fondo</strong><div class="tonos" id="tonos" role="group" aria-label="Color de fondo"></div>
@@ -418,14 +439,16 @@ function ficha(){
 }
 const botonFav=()=>{const b=$('canal').querySelector('[data-x=fav]');if(b)b.textContent=fav.includes(abierto)?'Quitar de favoritos':'Guardar en favoritos'};
 // ---------- multipantalla: cada cuadro se toca solo si cambia su canal ----------
-const slots=[0,1,2,3].map(i=>{const e=document.createElement('div');e.className='cuadro';e.innerHTML=`<div class="video"></div><p class="nombre"></p><div class="pie"><button data-a="${i}"></button><button data-g="${i}"></button><button data-s="${i}">Cambiar</button><button data-q="${i}">Quitar</button></div>`;$('cuadros').append(e);return{e,id:null,o:null}});
+const ICM={Suena:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/>',Escuchar:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M4 3.5l16 17"/>',Agrandar:'<path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/>',Volver:'<path d="M20 10h-6V4M14 10l6-6M4 14h6v6M10 14l-6 6"/>',Cambiar:'<path d="M4 8.5h15M15.5 5l3.5 3.5L15.5 12M20 15.5H5M8.5 12L5 15.5 8.5 19"/>',Quitar:'<path d="M6 6l12 12M18 6L6 18"/>'};
+const boton=(b,t)=>{if(b.title===t)return;b.title=t;b.setAttribute('aria-label',t);b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICM[t]}</svg>`};
+const slots=[0,1,2,3].map(i=>{const e=document.createElement('div');e.className='cuadro';e.innerHTML=`<div class="video"></div><div class="ren"><p class="nombre"></p><div class="pie"><button data-a="${i}"></button><button data-g="${i}"></button><button data-s="${i}"></button><button data-q="${i}"></button></div></div>`;$('cuadros').append(e);boton(e.querySelector('[data-s]'),'Cambiar');boton(e.querySelector('[data-q]'),'Quitar');return{e,id:null,o:null}});
 function limpiaSlot(s){suelta(s.o);s.o=null;s.id=null;s.e.querySelector('.video').replaceChildren()}
 function multi(){
  const max=innerWidth<=600?2:4;$('cuatro').hidden=max<4;n=Math.min(n,max);sel=Math.min(sel,n-1);if(audio>=n)audio=0;
- $('barra').querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));$('cuadros').style.setProperty('--cols',n===1?1:2);
+ $('barra').querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));$('cuadros').style.setProperty('--cols',n===1?1:2);$('cuadros').dataset.n=n;
  slots.forEach((s,i)=>{const c=C(tv[i]);s.e.hidden=i>=n;if(i>=n){if(s.id)limpiaSlot(s);return}
   s.e.classList.toggle('sel',i===sel);s.e.querySelector('.nombre').textContent=c?c.n:'Elegí un canal abajo';
-  const a=s.e.querySelector('[data-a]');a.textContent=i===audio?'Suena':'Escuchar';a.classList.toggle('son',i===audio);s.e.querySelector('[data-g]').textContent=n===1?'Volver':'Agrandar';
+  const a=s.e.querySelector('[data-a]');boton(a,i===audio?'Suena':'Escuchar');a.classList.toggle('son',i===audio);boton(s.e.querySelector('[data-g]'),n===1?'Volver':'Agrandar');
   if(s.id!==(c?.id||null)){limpiaSlot(s);if(c){s.id=c.id;reproduce(s.e.querySelector('.video'),c,{auto:i===0&&!slots.some(x=>x.o),mudo:()=>audio!==i}).then(o=>{if(s.id===c.id&&vista==='multi')s.o=o;else suelta(o)})}}
   else if(s.o?.p?.mute)i===audio?s.o.p.unMute():s.o.p.mute()});
  $('control').innerHTML=canales.filter(c=>c.vivo).map(c=>`<button data-c="${c.id}" style="--c:${c.c}">${esc(c.n)}<small>${esc(desc(c))}</small></button>`).join('')||'<p class="nada">No hay canales en vivo ahora.</p>';
