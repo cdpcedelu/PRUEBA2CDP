@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 01:20 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 01:45 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
@@ -321,6 +321,33 @@ body.llena{background:#000!important}.llena header,.llena .abajo,.llena #suena,.
 @media(min-width:601px){.aviso{text-align:center}#ajustes{padding-left:max(0px,calc((100% - 760px)/2));padding-right:max(0px,calc((100% - 760px)/2));scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}#ajustes strong,#ajustes p{text-align:center}#ajustes .llave,#ajustes .llave span{text-align:left}}
 @media(min-width:1181px){header nav{position:absolute;left:50%;top:40px;transform:translate(-50%,-50%);background:none;padding:0;gap:clamp(6px,calc((100vw - 1100px)/12),22px);flex-wrap:nowrap}header nav button{border-radius:22px;min-height:44px;padding:0 15px;white-space:nowrap;background:#ffffff14;border:1px solid #ffffff1f;transition:background .15s}header nav button:hover{background:#ffffff2b}header nav button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}}
 @media(min-width:1181px) and (max-width:1270px){header nav button{font-size:16px;padding:0 11px}}
+/* Separadores: título de sección con línea que se apaga, y línea fina entre renglones */
+body{--hilo:#ffffff2e}
+.sec{display:flex;align-items:center;gap:12px;margin:30px 18px 8px}.sec:first-child{margin-top:14px}.sec h2{margin:0;font-size:23px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.sec small{flex:none;font-size:14px;font-weight:700;color:var(--live);background:color-mix(in srgb,var(--live) 16%,transparent);border-radius:14px;padding:4px 11px}
+.sec::after,#rres .tit::after{content:"";flex:1;min-width:20px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--live),var(--hilo) 34%,transparent)}
+#rres .tit{display:flex;align-items:center;gap:14px;font-weight:800}
+.lista>li:not(.sec,.nada){position:relative}.lista>li:not(.sec,.nada)::before{content:"";position:absolute;top:0;left:130px;right:16px;height:1px;background:linear-gradient(90deg,var(--hilo) 70%,transparent)}
+#rres .lista>li::before{left:86px!important}.lista>li:first-child::before,.sec+li::before{display:none}
+@media(hover:hover){.lista>li:not(.sec,.nada){border-radius:18px;transition:background .15s}.lista>li:not(.sec,.nada):hover{background:#ffffff0f}}
+#ajustes>strong:not(:first-child){margin-top:26px;padding-top:24px;background:linear-gradient(90deg,var(--hilo) 60%,transparent) top/100% 1px no-repeat}
+.aviso{background:none}.dato{padding-bottom:18px;background:linear-gradient(90deg,transparent,var(--hilo) 12% 88%,transparent) bottom/100% 1px no-repeat}
+footer{margin-top:34px!important;padding-top:24px!important;background:linear-gradient(90deg,transparent,var(--hilo) 15% 85%,transparent) top/100% 1px no-repeat}
+.filtros button,.barra button{border-radius:22px;padding:0 18px}.filtros button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--deep)}
+.pista button,.pista span{border-radius:10px}
+@media(max-width:600px){.sec{margin:32px 16px 6px}.sec h2{font-size:26px}.sec small{font-size:16px}.lista>li:not(.sec,.nada)::before{left:142px}#rres .lista>li::before{left:92px!important}}
+@media(min-width:601px){
+ body{background:radial-gradient(90% 70% at 100% 0,var(--m1),transparent 70%),radial-gradient(80% 65% at 0 100%,var(--m2),transparent 72%),var(--bg);background-attachment:fixed;min-height:100dvh}
+ .filtros{justify-content:safe center}footer{text-align:center}#ajustes>strong:not(:first-child){background-image:linear-gradient(90deg,transparent,var(--hilo) 20% 80%,transparent)}
+ .grilla{margin:0 16px;border:1px solid var(--hilo);border-radius:22px}.cuadro{border-radius:18px}#canal .video{border-radius:20px;overflow:hidden}
+}
+@media(min-width:1000px){
+ #ahora,#radios{max-width:1160px}#ahora .busca,#radios .busca{max-width:760px;margin-left:auto;margin-right:auto}#radios .cerca{display:block;width:728px;margin-left:auto;margin-right:auto}
+ .lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}.lista>.sec,.lista>.nada{grid-column:1/-1}.sec+li+li:not(.sec)::before,.lista>li:first-child+li::before{display:none!important}
+ #canal{max-width:clamp(560px,calc((100dvh - 330px)*16/9),980px)}.barra{justify-content:center}.barra p{flex:0 1 auto}
+}
+.sec~li .ir:not(.on) em{display:none}
+@media(max-width:600px){#rres .tit{flex-wrap:wrap;gap:12px}#rres .tit::after{flex:1 0 100%}}
 </style></head><body>
 <header><h1 aria-label="Prendido"><svg viewBox="-58 -72 416 372" aria-hidden="true"><path d="M0.0 300.0V0.0H202.4Q231.9 0.0 253.9 12.9Q275.9 25.8 288.1 48.6Q300.3 71.5 300.3 101.7Q300.3 132.5 287.8 155.6Q275.4 178.8 253.2 191.5Q231.1 204.2 201.8 204.2H92.6V300.0ZM92.6 136.6H175.5Q192.9 136.6 201.8 127.8Q210.6 118.9 210.6 102.3Q210.6 90.9 206.7 83.4Q202.8 75.8 195.0 71.9Q187.3 68.0 175.5 68.0H92.6Z" fill="currentColor"/><path d="M-26 92V40C-26 -30 20 -58 150 -58S326 -30 326 40V92" fill="none" stroke="var(--live)" stroke-width="24" stroke-linecap="round"/><rect x="-56" y="58" width="50" height="92" rx="23" fill="var(--live)"/><rect x="306" y="58" width="50" height="92" rx="23" fill="var(--live)"/></svg><span aria-hidden="true">rendido</span></h1><nav aria-label="Vistas"><button data-v="ahora">Ahora</button><button data-v="guia">Guía</button><button data-v="multi"><span class="lg">Multipantalla</span><span class="co">Multi</span></button><button data-v="radios">Radios</button><button data-v="fav"><span class="lg">Favoritos</span><span class="co">Favs</span></button><button data-v="clima">Clima</button></nav><button id="clima" hidden></button><span class="reloj" id="hh"></span><button id="aj" aria-expanded="false" aria-controls="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
 <div id="ajustes" hidden><strong>Color de fondo</strong><div class="tonos" id="tonos" role="group" aria-label="Color de fondo"></div>
@@ -547,8 +574,9 @@ function barraR(){const x=radio;$('suena').hidden=!x;document.body.classList.tog
 function lista(){const F=vista==='fav',k=llano($('q').value);$('chips').hidden=F;
  $('chips').innerHTML=['Todos','Streaming','Radio','Noticias','TV'].map(x=>`<button data-f="${x}" aria-pressed="${x===filtro}">${x}</button>`).join('');
  const l=canales.filter(c=>(F?fav.includes(c.id):filtro==='Todos'||c.t===filtro)&&(!k||llano(c.n+' '+desc(c)).includes(k))).sort((a,b)=>fondo.includes(a.id)-fondo.includes(b.id)||b.vivo-a.vivo),r=F?favR.filter(x=>!k||llano(x.n).includes(k)):[];
- const G=[['Streaming',l.filter(c=>c.t==='Streaming').map(filaC)],['Radios',[...l.filter(c=>c.t==='Radio').map(filaC),...r.map(filaR)]],['Canales de aire y noticias',l.filter(c=>c.t==='TV'||c.t==='Noticias').map(filaC)]];
- $('lista').innerHTML=(F?G.filter(g=>g[1].length).map(g=>`<li><h2 class="tit">${g[0]}</h2></li>`+g[1].join('')).join(''):l.map(filaC).join(''))||`<li class="nada">${F?'Tocá el corazón de un canal o una radio y queda guardado acá.':canales.length?'No hay canales con ese nombre.':''}</li>`}
+ const de=(...t)=>l.filter(c=>t.includes(c.t)),G=[['Streaming',de('Streaming')],['Radios',de('Radio'),r],['Noticias',de('Noticias')],['Canales de aire',de('TV')]].filter(g=>g[1].length||g[2]?.length).sort((a,b)=>b[1].some(c=>c.vivo)-a[1].some(c=>c.vivo)),
+ sec=g=>{const v=g[1].filter(c=>c.vivo).length;return`<li class="sec"><h2>${g[0]}</h2>${v?`<small>${v} en vivo</small>`:''}</li>`+g[1].map(filaC).join('')+(g[2]||[]).map(filaR).join('')};
+ $('lista').innerHTML=(F||filtro==='Todos'&&!k?G.map(sec).join(''):l.map(filaC).join(''))||`<li class="nada">${F?'Tocá el corazón de un canal o una radio y queda guardado acá.':canales.length?'No hay canales con ese nombre.':''}</li>`}
 function guia(){const px=2.4,m=ahoraAR().min,con=canales.filter(c=>hoy(c).length||c.vivo);
  $('lienzo').style.width=`calc(var(--ch) + ${1440*px}px)`;
  $('lienzo').innerHTML=`<div class="horas"><div class="canal"></div><div class="pista">${Array.from({length:24},(_,i)=>`<span style="left:${i*60*px}px;background:none;color:inherit;padding:0 6px;font-weight:600;top:0">${f(i*60)}</span>`).join('')}</div></div>`+con.map(c=>{const g=hoy(c);return `<div class="fila" style="--c:${c.c}"><button class="canal" data-c="${c.id}">${esc(c.n)}<small class="${c.vivo?'on':''}">${c.vivo?'En vivo':c.t}</small></button><div class="pista">${(g.length?g:[[Math.max(0,m-60),1440,'En vivo ahora']]).map(p=>`<button data-c="${c.id}" class="${p[1]<=m?'no':''}" style="left:${p[0]*px}px;width:${(p[1]-p[0])*px-3}px"><b>${esc(p[2])}<small>${g.length?`${f(p[0])} a ${f(p[1]%1440)}`:'Horarios sin cargar'}</small></b></button>`).join('')}</div></div>`}).join('')+`<div class="ahora" style="left:calc(var(--ch) + ${m*px}px)"></div>`;
