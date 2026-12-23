@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-22 23:58 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 00:10 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
@@ -122,7 +122,7 @@ dialog{border:1px solid #ffffff33;border-radius:28px;background:#0a2a34;color:va
 .barra button[aria-pressed=true]{background:var(--ink);color:var(--deep);font-weight:700}
 .cuadros{display:grid;gap:12px;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
 .cuadro{background:var(--deep);border-radius:8px;overflow:hidden;outline:3px solid transparent}
-.cuadro.sel{outline-color:var(--ink)}
+.cuadro.sel{outline-color:var(--live)}
 .tele{width:100%;aspect-ratio:16/9;background:var(--c,#123f4b);color:#06222b;display:grid;place-content:center;text-align:center;padding:12px;font-weight:800;font-size:clamp(20px,3vw,38px);line-height:1.05;font-stretch:115%}
 .tele.vacia{color:var(--soft);font-size:17px;font-weight:600}
 .tele small{display:block;font-size:15px;font-weight:600;margin-top:8px}
@@ -210,7 +210,7 @@ body{font-size:18px}.aviso,.barra p,footer{font-size:16px}.pista button{font-siz
  .tit{font-size:27px;line-height:1.15}.sub{font-size:19px}.cerca,.gordos button,.gordos a,.falla a{font-size:21px;min-height:66px;border-radius:33px}
  .cab h2{font-size:28px}.cab button{font-size:20px}.dato strong{font-size:29px}.dato p{font-size:20px}
  .nombre{font-size:22px}.pie{display:grid;grid-template-columns:1fr 1fr}.pie button{font-size:19px;min-height:54px}.barra button[data-n]{font-size:22px}
- #multi h2{font-size:26px}.control button{font-size:23px;min-height:76px}.control small{font-size:18px}
+ #multi h2{font-size:23px;line-height:1.2}.control button{font-size:23px;min-height:76px}.control small{font-size:18px}
  .lienzo{--ch:136px}.canal{font-size:18px}.canal small,.pista small,.horas{font-size:16px}.pista button{font-size:19px}.fila{height:88px}.horas{height:40px}
  #suena b{font-size:20px}#suena div small{font-size:17px}#suena{gap:6px}
  .abajo button{font-size:15px;min-height:66px}.abajo svg{width:28px;height:28px}.abajo{left:6px;right:6px}#suena{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
@@ -283,25 +283,27 @@ body.fijo header{top:0}body.fijo #cont{margin-top:8px}
 @media(min-width:601px) and (max-width:900px){body header{gap:0 9px}header nav{flex:none}header nav button{flex:none;padding:0 9px;font-size:15px}body header h1{font-size:23px}}
 @media(min-width:601px) and (max-width:759px){body header{gap:0 8px;padding-left:14px}header nav button{padding:0 8px;font-size:15px}#clima span:last-child:not(:first-child){display:none}body header h1{font-size:21px}}
 /* Multi: nombre y botones en un solo renglón, y los dos videos enteros sin deslizar (YouTube pide 200 px de alto como mínimo) */
-#multi .ren{display:flex;align-items:center;gap:4px;height:42px;padding:0 4px 0 12px}
+#multi .ren{display:flex;align-items:center;gap:4px;height:46px;padding:0 4px 0 12px}
+.elige{display:block;width:calc(100% - 40px);max-width:260px;min-height:56px;margin:0 auto;position:relative;top:50%;transform:translateY(-50%);border-radius:28px;background:var(--ink);color:var(--deep);font-size:19px;font-weight:700}
 #multi .nombre{flex:1;min-width:0;margin:0;padding:0;font-size:18px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #multi .pie{display:flex;flex:none;flex-wrap:nowrap;gap:4px;padding:0}
-#multi .pie button{flex:none;width:44px;height:34px;min-height:0;padding:0;border-radius:17px;display:grid;place-items:center;background:#ffffff1c}
+#multi .pie button{flex:none;width:66px;height:42px;min-height:0;padding:0;border-radius:14px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;line-height:1.1;font-weight:600;background:#ffffff1c}
 #multi .pie .son{background:var(--live)}
-.pie svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#multi .cuadro:has(.elige) .pie{display:none}
+.pie svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fijo:has(#multi:not([hidden])) #cont{container-type:size}
 @media(max-width:600px){
  .fijo:has(#multi:not([hidden])) .aviso,#multi .barra p{display:none}
  #multi{display:flex;flex-direction:column;padding:4px 8px 16px}#multi[hidden]{display:none}#multi .cuadros{gap:8px}
- #multi .barra{margin-bottom:8px}#multi .barra button[data-n]{min-height:38px;border-radius:19px;font-size:19px}
- #multi .cuadros[data-n="2"] .video{aspect-ratio:auto;height:max(200px,min(calc((100cqw - 16px)*.5625),calc((100cqh - 146px)/2)))}
- @container (max-height:545px){#multi .ren{height:36px}#multi .pie button{height:32px}#multi .barra{order:1;margin:10px 0 0}#multi .cuadros[data-n="2"] .video{height:max(200px,min(calc((100cqw - 16px)*.5625),calc((100cqh - 88px)/2)))}#multi h2,#multi .control{order:2}}
+ #multi .barra{margin-bottom:8px}#multi .barra button[data-n]{min-height:38px;border-radius:19px;font-size:17px}
+ #multi .cuadros[data-n="2"] .video{aspect-ratio:auto;height:max(200px,min(calc((100cqw - 16px)*.5625),calc((100cqh - 154px)/2)))}
+ @container (max-height:553px){#multi .ren{height:40px}#multi .pie button{height:37px}#multi .cuadros{gap:6px}#multi .barra{order:1;margin:10px 0 0}#multi .cuadros[data-n="2"] .video{height:max(200px,min(calc((100cqw - 16px)*.5625),calc((100cqh - 94px)/2)))}#multi h2,#multi .control{order:2}}
 }
 @media(max-width:600px) and (max-height:700px){.fijo:has(#multi:not([hidden])) :is(header:not(:has(#ajustes:not([hidden]))),.abajo){height:62px;min-height:0}body.fijo:has(#multi:not([hidden])) .abajo button{height:48px;gap:1px;font-size:12px}.fijo:has(#multi:not([hidden])) .abajo svg{width:21px;height:21px}}
 @media(min-width:601px) and (max-height:520px){
- #multi{display:flex;flex-direction:column}#multi[hidden]{display:none}#multi .ren{height:38px}#multi .barra button{min-height:34px}
- #multi .cuadros[data-n="2"] .video{aspect-ratio:auto;height:max(200px,min(calc((100cqw - 24px)*.28125),calc(100cqh - 88px)))}
- @container (max-height:287px){#multi .barra{order:1;margin:10px 0 0}#multi h2,#multi .control{order:2}#multi .cuadros[data-n="2"] .video{height:max(200px,min(calc((100cqw - 24px)*.28125),calc(100cqh - 46px)))}}
+ #multi{display:flex;flex-direction:column}#multi[hidden]{display:none}#multi .ren{height:42px}#multi .pie button{height:38px}#multi .barra button{min-height:34px;font-size:15px}
+ #multi .cuadros[data-n="2"] .video{aspect-ratio:auto;height:max(200px,min(calc((100cqw - 24px)*.28125),calc(100cqh - 92px)))}
+ @container (max-height:291px){#multi .barra{order:1;margin:10px 0 0}#multi h2,#multi .control{order:2}#multi .cuadros[data-n="2"] .video{height:max(200px,min(calc((100cqw - 24px)*.28125),calc(100cqh - 50px)))}}
 }
 </style></head><body>
 <header><h1 aria-label="Prendido"><svg viewBox="-58 -72 416 372" aria-hidden="true"><path d="M0.0 300.0V0.0H202.4Q231.9 0.0 253.9 12.9Q275.9 25.8 288.1 48.6Q300.3 71.5 300.3 101.7Q300.3 132.5 287.8 155.6Q275.4 178.8 253.2 191.5Q231.1 204.2 201.8 204.2H92.6V300.0ZM92.6 136.6H175.5Q192.9 136.6 201.8 127.8Q210.6 118.9 210.6 102.3Q210.6 90.9 206.7 83.4Q202.8 75.8 195.0 71.9Q187.3 68.0 175.5 68.0H92.6Z" fill="currentColor"/><path d="M-26 92V40C-26 -30 20 -58 150 -58S326 -30 326 40V92" fill="none" stroke="var(--live)" stroke-width="24" stroke-linecap="round"/><rect x="-56" y="58" width="50" height="92" rx="23" fill="var(--live)"/><rect x="306" y="58" width="50" height="92" rx="23" fill="var(--live)"/></svg><span aria-hidden="true">rendido</span></h1><nav aria-label="Vistas"><button data-v="ahora">Ahora</button><button data-v="guia">Guía</button><button data-v="multi"><span class="lg">Multipantalla</span><span class="co">Multi</span></button><button data-v="radios">Radios</button><button data-v="fav"><span class="lg">Favoritos</span><span class="co">Favs</span></button><button data-v="clima">Clima</button></nav><button id="clima" hidden></button><span class="reloj" id="hh"></span><button id="aj" aria-expanded="false" aria-controls="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
@@ -321,7 +323,7 @@ body.fijo header{top:0}body.fijo #cont{margin-top:8px}
 <section id="canal" hidden></section>
 <section id="tiempo" hidden aria-label="Clima"></section>
 <main id="guia" hidden><div class="grilla" id="grilla" tabindex="0" aria-label="Grilla horaria"><div class="lienzo" id="lienzo"></div></div></main>
-<section id="multi" hidden><div class="barra" id="barra"><button data-n="1">1</button><button data-n="2">2</button><button data-n="4" id="cuatro">4</button><p>Elegí un cuadro y después un canal. Tocá play en cada video. Suena uno solo.</p></div><div class="cuadros" id="cuadros"></div><h2>Cambiar de canal</h2><div class="control" id="control"></div></section>
+<section id="multi" hidden><div class="barra" id="barra"><button data-n="1">1 pantalla</button><button data-n="2">2 pantallas</button><button data-n="4" id="cuatro">4 pantallas</button></div><div class="cuadros" id="cuadros"></div><h2 id="para">Elegí un canal</h2><div class="control" id="control"></div></section>
 <section id="radios" hidden><div class="busca"><input id="zona" type="search" autocomplete="off" placeholder="Ciudad, radio o frecuencia" aria-label="Buscar radios"></div><button class="cerca" id="cerca">Radios cerca de mí</button><div id="rres"></div></section>
 <footer><a class="priv" href="privacidad.html">Privacidad y términos</a><br>Versión de prueba. Los videos son de <a href="https://www.youtube.com/t/terms">YouTube</a> y se rigen por sus términos; al verlos, Google recibe datos según su <a href="https://policies.google.com/privacy">política de privacidad</a>. Radios: <a href="https://www.radio-browser.info">Radio Browser</a>. Vivos: catálogo abierto <a href="https://github.com/simpleproducts/live-channels">live-channels</a>. Tus favoritos quedan solo en este equipo.</footer>
 </div>
@@ -439,18 +441,20 @@ function ficha(){
 }
 const botonFav=()=>{const b=$('canal').querySelector('[data-x=fav]');if(b)b.textContent=fav.includes(abierto)?'Quitar de favoritos':'Guardar en favoritos'};
 // ---------- multipantalla: cada cuadro se toca solo si cambia su canal ----------
-const ICM={Suena:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/>',Escuchar:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M4 3.5l16 17"/>',Agrandar:'<path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/>',Volver:'<path d="M20 10h-6V4M14 10l6-6M4 14h6v6M10 14l-6 6"/>',Cambiar:'<path d="M4 8.5h15M15.5 5l3.5 3.5L15.5 12M20 15.5H5M8.5 12L5 15.5 8.5 19"/>',Quitar:'<path d="M6 6l12 12M18 6L6 18"/>'};
-const boton=(b,t)=>{if(b.title===t)return;b.title=t;b.setAttribute('aria-label',t);b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICM[t]}</svg>`};
-const slots=[0,1,2,3].map(i=>{const e=document.createElement('div');e.className='cuadro';e.innerHTML=`<div class="video"></div><div class="ren"><p class="nombre"></p><div class="pie"><button data-a="${i}"></button><button data-g="${i}"></button><button data-s="${i}"></button><button data-q="${i}"></button></div></div>`;$('cuadros').append(e);boton(e.querySelector('[data-s]'),'Cambiar');boton(e.querySelector('[data-q]'),'Quitar');return{e,id:null,o:null}});
+const ICM={Sonando:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/>',Escuchar:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M4 3.5l16 17"/>',Agrandar:'<path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/>',Achicar:'<path d="M20 10h-6V4M14 10l6-6M4 14h6v6M10 14l-6 6"/>',Cambiar:'<path d="M4 8.5h15M15.5 5l3.5 3.5L15.5 12M20 15.5H5M8.5 12L5 15.5 8.5 19"/>'};
+const boton=(b,t)=>{if(b.title===t)return;b.title=t;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICM[t]}</svg><span>${t}</span>`};
+const slots=[0,1,2,3].map(i=>{const e=document.createElement('div');e.className='cuadro';e.innerHTML=`<div class="video"></div><div class="ren"><p class="nombre"></p><div class="pie"><button data-a="${i}"></button><button data-g="${i}"></button><button data-s="${i}"></button></div></div>`;$('cuadros').append(e);boton(e.querySelector('[data-s]'),'Cambiar');return{e,id:null,o:null}});
 function limpiaSlot(s){suelta(s.o);s.o=null;s.id=null;s.e.querySelector('.video').replaceChildren()}
 function multi(){
  const max=innerWidth<=600?2:4;$('cuatro').hidden=max<4;n=Math.min(n,max);sel=Math.min(sel,n-1);if(audio>=n)audio=0;
  $('barra').querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));$('cuadros').style.setProperty('--cols',n===1?1:2);$('cuadros').dataset.n=n;
  slots.forEach((s,i)=>{const c=C(tv[i]);s.e.hidden=i>=n;if(i>=n){if(s.id)limpiaSlot(s);return}
-  s.e.classList.toggle('sel',i===sel);s.e.querySelector('.nombre').textContent=c?c.n:'Elegí un canal abajo';
-  const a=s.e.querySelector('[data-a]');boton(a,i===audio?'Suena':'Escuchar');a.classList.toggle('son',i===audio);boton(s.e.querySelector('[data-g]'),n===1?'Volver':'Agrandar');
+  s.e.classList.toggle('sel',i===audio&&!!c);s.e.querySelector('.nombre').textContent=c?c.n:'Sin canal';
+  const a=s.e.querySelector('[data-a]');boton(a,i===audio?'Sonando':'Escuchar');a.classList.toggle('son',i===audio);boton(s.e.querySelector('[data-g]'),n===1?'Achicar':'Agrandar');
   if(s.id!==(c?.id||null)){limpiaSlot(s);if(c){s.id=c.id;reproduce(s.e.querySelector('.video'),c,{auto:i===0&&!slots.some(x=>x.o),mudo:()=>audio!==i}).then(o=>{if(s.id===c.id&&vista==='multi')s.o=o;else suelta(o)})}}
   else if(s.o?.p?.mute)i===audio?s.o.p.unMute():s.o.p.mute()});
+ slots.forEach((s,i)=>{const v=s.e.querySelector('.video');if(i<n&&!C(tv[i])&&!v.firstChild)v.innerHTML=`<button class="elige" data-s="${i}">Elegir canal</button>`});
+ const der=sel%2?'derecha':'izquierda';$('para').textContent=n===1?'Elegí qué canal ver':'Canal para '+(n===4?`la pantalla de ${sel>1?'abajo':'arriba'} a la ${der}`:innerWidth<=600?`la pantalla de ${sel?'abajo':'arriba'}`:`la pantalla de la ${der}`);
  $('control').innerHTML=canales.filter(c=>c.vivo).map(c=>`<button data-c="${c.id}" style="--c:${c.c}">${esc(c.n)}<small>${esc(desc(c))}</small></button>`).join('')||'<p class="nada">No hay canales en vivo ahora.</p>';
 }
 const pone=id=>{const ya=tv.slice(0,n).indexOf(id);if(ya>=0)sel=audio=ya;else{const v=tv.indexOf(id);if(v>=0)tv[v]=null;tv[sel]=id;audio=sel}guarda()};
@@ -532,8 +536,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.c){if(vista==='multi'){pone(d.c);cortaRadio();multi();$('cont').scrollTo({top:0,behavior:'smooth'})}else{abierto=d.c;ve('canal')}}
  else if(d.n){n=+d.n;multi()}
  else if(d.a){sel=audio=+d.a;cortaRadio();multi()}
- else if(d.s){sel=+d.s;multi();$('control').scrollIntoView({behavior:'smooth'})}
- else if(d.q){tv[+d.q]=null;sel=+d.q;guarda();multi()}
+ else if(d.s){sel=+d.s;multi();$('para').scrollIntoView({behavior:'smooth'})}
  else if(d.g){if(n===1)n=innerWidth<=600?2:4;else{const i=+d.g;if(i){[tv[0],tv[i]]=[tv[i],tv[0]];guarda()}n=1;sel=audio=0}multi()}
  else if(d.x==='volver')ve(antes);else if(d.x==='sumar'){pone(abierto);ve('multi')}
  else if(d.x==='fav'){fav=fav.includes(abierto)?fav.filter(y=>y!==abierto):[...fav,abierto];guarda();botonFav()}});
