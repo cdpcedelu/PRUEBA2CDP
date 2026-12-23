@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-22 21:24 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-22 21:35 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
@@ -161,6 +161,13 @@ h1{white-space:nowrap}h1 svg{height:.86em;width:auto;vertical-align:baseline;mar
 .tonos button{min-height:64px;border-radius:20px;background:linear-gradient(135deg,var(--t2),var(--t) 60%);border:2px solid #ffffff4d;font-weight:700;font-size:18px;color:#fff;padding:0 4px}
 .tonos [aria-pressed=true]{border:3px solid #fff}
 @media(max-width:600px){header{gap:0 14px!important;padding-right:10px!important}#aj{margin-left:-8px}.tonos{grid-template-columns:1fr 1fr}}
+/* Ajustes */
+.barra button[data-n]{min-width:56px}
+#ajustes{max-height:calc(100dvh - 170px);overflow-y:auto}#ajustes strong:not(:first-child){margin-top:22px}#ajustes p{margin:0 0 10px;color:var(--soft);font-size:17px;line-height:1.35}
+.opc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:760px}.opc button{min-height:60px;border-radius:20px;border:2px solid #ffffff4d;font-weight:700}.opc [data-l=chica]{font-size:16px}.opc [data-l=normal]{font-size:20px}.opc [data-l=grande]{font-size:25px}.opc [aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+#ajustes .cerca{width:100%;max-width:760px;margin:0}#ajustes .busca{padding:10px 0 0;max-width:760px}#casaR button{display:block;width:100%;text-align:left;min-height:56px;font-size:19px;font-weight:600;border-bottom:1px solid #ffffff2b;padding:6px 4px}
+.llave{display:flex;align-items:center;gap:14px;width:100%;max-width:760px;text-align:left;font-size:19px;min-height:60px;padding:0;margin-bottom:6px}.llave span{flex:1;line-height:1.25}.llave i{flex:none;width:62px;height:36px;border-radius:18px;background:#ffffff33;position:relative}.llave i::after{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:#fff;left:4px;top:4px;transition:left .15s}.llave[aria-checked=true] i{background:#35b36b}.llave[aria-checked=true] i::after{left:30px}
+:root[data-letra=chica] :is(#ahora,#canal,#guia,#multi,#radios,.aviso,footer){zoom:.86}:root[data-letra=grande] :is(#ahora,#canal,#guia,#multi,#radios,.aviso,footer){zoom:1.16}
 /* Letra más grande */
 body{font-size:18px}.aviso,.barra p,footer{font-size:16px}.pista button{font-size:17px}.pista small,.canal small,.horas,.lista em,.control small{font-size:15px}.lista b,.nombre{font-size:20px}.lista i,.sub{font-size:17px}.pie button{font-size:17px}
 @media(max-width:600px){
@@ -182,8 +189,11 @@ body{font-size:18px}.aviso,.barra p,footer{font-size:16px}.pista button{font-siz
 @media(max-width:380px){.abajo button{font-size:13px}.mini{width:96px}.lista b{font-size:21px}}
 </style></head><body>
 <header><h1 aria-label="Prendido"><svg viewBox="-58 -72 416 372" aria-hidden="true"><path d="M0.0 300.0V0.0H202.4Q231.9 0.0 253.9 12.9Q275.9 25.8 288.1 48.6Q300.3 71.5 300.3 101.7Q300.3 132.5 287.8 155.6Q275.4 178.8 253.2 191.5Q231.1 204.2 201.8 204.2H92.6V300.0ZM92.6 136.6H175.5Q192.9 136.6 201.8 127.8Q210.6 118.9 210.6 102.3Q210.6 90.9 206.7 83.4Q202.8 75.8 195.0 71.9Q187.3 68.0 175.5 68.0H92.6Z" fill="currentColor"/><path d="M-26 92V40C-26 -30 20 -58 150 -58S326 -30 326 40V92" fill="none" stroke="var(--live)" stroke-width="24" stroke-linecap="round"/><rect x="-56" y="58" width="50" height="92" rx="23" fill="var(--live)"/><rect x="306" y="58" width="50" height="92" rx="23" fill="var(--live)"/></svg><span aria-hidden="true">rendido</span></h1><nav aria-label="Vistas"><button data-v="ahora">Ahora</button><button data-v="guia">Guía</button><button data-v="multi">Multipantalla</button><button data-v="radios">Radios</button><button data-v="fav">Favoritos</button></nav><span class="reloj" id="hh"></span><button id="aj" aria-expanded="false" aria-controls="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
-<div id="ajustes" hidden><strong>Color de fondo</strong><div class="tonos" id="tonos" role="group" aria-label="Color de fondo"></div></div></header>
-<p class="aviso" id="aviso">Buscando quién está en vivo.</p>
+<div id="ajustes" hidden><strong>Color de fondo</strong><div class="tonos" id="tonos" role="group" aria-label="Color de fondo"></div>
+<strong>Tamaño de letra</strong><div class="opc" id="letras" role="group" aria-label="Tamaño de letra"><button data-l="chica">Chica</button><button data-l="normal">Normal</button><button data-l="grande">Grande</button></div>
+<strong>Tu ciudad</strong><p id="casaT"></p><button class="cerca" id="casaG">Usar mi ubicación</button><div class="busca"><input id="casaQ" type="search" autocomplete="off" placeholder="O escribí tu ciudad" aria-label="Escribí tu ciudad"></div><div id="casaR"></div>
+<strong>Avisos de favoritos</strong><button class="llave" id="avisos" role="switch" aria-checked="false"><span>Avisarme cuando un canal favorito empiece</span><i aria-hidden="true"></i></button><p id="avisosT">Por ahora funcionan solo con Prendido abierto.</p></div></header>
+<p class="aviso" id="aviso" role="status">Buscando quién está en vivo.</p>
 <section id="ahora"><div class="busca"><input id="q" type="search" placeholder="Buscar canal" aria-label="Buscar canal"></div><div class="filtros" id="chips"></div><ul class="lista" id="lista"></ul></section>
 <section id="canal" hidden></section>
 <main id="guia" hidden><div class="grilla" id="grilla" tabindex="0" aria-label="Grilla horaria"><div class="lienzo" id="lienzo"></div></div></main>
@@ -243,10 +253,10 @@ const filaC=c=>`<li class="radio" style="--c:${c.c}"><button class="ir ${c.vivo?
 async function vivos(){
  try{const r=await fetch('https://raw.githubusercontent.com/simpleproducts/live-channels/main/docs/countries/AR.json',{cache:'no-cache'});if(!r.ok)throw 0;const d=await r.json();
   const l=d.channels.filter(c=>tipo[c.category]&&/^[\w-]{11}$/.test(c.youtubeVideoId||'')&&c.embeddable!==false).map((c,i)=>({id:c.id,n:c.name,t:tipo[c.category],v:c.youtubeVideoId,ch:c.youtubeChannelId,vivo:!!c.live,c:PAL[i%PAL.length]}));
-  const k=c=>{const i=orden.indexOf(c.id);return i<0?99:i};l.sort((a,b)=>k(a)-k(b));canales=l;
+  const k=c=>{const i=orden.indexOf(c.id);return i<0?99:i};l.sort((a,b)=>k(a)-k(b));const antesV=new Map(canales.map(c=>[c.id,c.vivo]));canales=l;const nuevos=l.filter(c=>c.vivo&&antesV.get(c.id)===false&&fav.includes(c.id));
   $('aviso').textContent=`${l.filter(c=>c.vivo).length} señales en vivo. El estado se actualiza cada hora, así que alguna puede haber cortado.`;
   if(!tv.some(Boolean))l.filter(c=>c.vivo).slice(0,4).forEach((c,i)=>tv[i]=c.id);
-  if(vista!=='canal')pinta();
+  if(aju.avisos&&nuevos.length)avisa(nuevos);if(vista!=='canal'&&vista!=='multi')pinta();else if(vista==='multi'&&!slots.some(x=>x.o))multi();
  }catch(e){if(!canales.length)$('aviso').textContent='No pude cargar los vivos. Revisá la conexión y recargá la página. Las radios funcionan igual.'}
 }
 // ---------- YouTube ----------
@@ -296,9 +306,9 @@ const filaR=x=>`<li class="radio"><button class="ir ${radio?.id===x.id?'on':''}"
 let turno=0;
 async function buscaR(){
  const yo=++turno,k=llano($('zona').value.trim()),R=$('rres');
- if(!k&&!ciudad){R.innerHTML='<h2 class="tit">¿De dónde querés escuchar?</h2><p class="sub">Escribí una ciudad de Argentina, el nombre de una radio o su frecuencia.</p>'+`<ul class="lista">${['Concepción del Uruguay','Córdoba','Rosario','Paraná','Mendoza'].map(z=>`<li><button data-z="${z}" style="--c:${PAL[z.length%6]}"><span class="av"><svg viewBox="0 0 24 24">${ico[3]}</svg></span><span><b>${z}</b></span><em></em></button></li>`).join('')}</ul>`;return}
+ if(!k&&!ciudad&&!casa){R.innerHTML='<h2 class="tit">¿De dónde querés escuchar?</h2><p class="sub">Escribí una ciudad de Argentina, el nombre de una radio o su frecuencia.</p>'+`<ul class="lista">${['Concepción del Uruguay','Córdoba','Rosario','Paraná','Mendoza'].map(z=>`<li><button data-z="${z}" style="--c:${PAL[z.length%6]}"><span class="av"><svg viewBox="0 0 24 24">${ico[3]}</svg></span><span><b>${z}</b></span><em></em></button></li>`).join('')}</ul>`;return}
  if(!radios){R.innerHTML='<p class="nada">Buscando radios.</p>';try{await trae()}catch(e){if(yo===turno)R.innerHTML='<p class="nada">La base de radios no responde. Probá de nuevo en un minuto.</p>';return}}
- let pto=ciudad;
+ let pto=ciudad||(k?null:casa);
  if(k&&k.length>3){try{const g=await(await fetch(`https://apis.datos.gob.ar/georef/api/v2.0/localidades?nombre=${encodeURIComponent(k)}&max=5`,{signal:AbortSignal.timeout(5000)})).json(),l=(g.localidades||[]).find(x=>llano(x.nombre)===k)||(g.localidades||[]).find(x=>llano(x.nombre).startsWith(k));if(l)pto={la:l.centroide.lat,lo:l.centroide.lon,n:l.nombre}}catch(e){}}
  if(yo!==turno)return;
  const loc=locales[k]||(pto&&locales[llano(pto.n)])||[],pal=k.split(/\s+/).filter(Boolean),res=new Map;
@@ -364,6 +374,20 @@ const pintaTono=()=>{if(!TONOS.some(x=>x[0]===tono))tono='petroleo';document.doc
  $('tonos').innerHTML=TONOS.map(x=>`<button data-tn="${x[0]}" aria-pressed="${x[0]===tono}" style="--t:${x[2]};--t2:${x[3]}">${x[1]}</button>`).join('')};pintaTono();
 $('tonos').onclick=e=>{const b=e.target.closest('[data-tn]');if(b){tono=b.dataset.tn;try{localStorage.prendidoTono=tono}catch(e){}pintaTono()}};
 $('aj').onclick=()=>{const a=$('ajustes').hidden;$('ajustes').hidden=!a;$('aj').setAttribute('aria-expanded',a)};
+// ---------- ajustes ----------
+let casa=null,aju={letra:'normal',avisos:false};try{const a=JSON.parse(localStorage.prendidoAjustes||'{}');if(['chica','normal','grande'].includes(a.letra))aju.letra=a.letra;aju.avisos=a.avisos===true;if(a.casa&&a.casa.n&&isFinite(a.casa.la)&&isFinite(a.casa.lo))casa=a.casa}catch(e){}
+const pintaAju=()=>{document.documentElement.dataset.letra=aju.letra;document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===aju.letra));$('avisos').setAttribute('aria-checked',aju.avisos);
+ $('casaT').textContent=casa?`${casa.n}${casa.pv?', '+casa.pv:''}. Sus radios aparecen al abrir Radios.`:'Elegila y sus radios aparecen al abrir Radios.'};
+const guardaAju=()=>{try{localStorage.prendidoAjustes=JSON.stringify({...aju,casa})}catch(e){}pintaAju()};
+const ponCasa=c=>{casa=c;ciudad=null;$('zona').value='';$('casaQ').value='';$('casaR').innerHTML='';guardaAju();if(vista==='radios')buscaR()};
+$('letras').onclick=e=>{const b=e.target.closest('[data-l]');if(b){aju.letra=b.dataset.l;guardaAju()}};
+$('casaG').onclick=()=>{const T=$('casaT');T.textContent='Buscando tu ubicación.';if(!navigator.geolocation){T.textContent='Este navegador no comparte la ubicación. Escribí tu ciudad.';return}
+ navigator.geolocation.getCurrentPosition(async p=>{const la=+p.coords.latitude.toFixed(2),lo=+p.coords.longitude.toFixed(2);let n='tu ubicación',pv='';try{const u=(await(await fetch(`https://apis.datos.gob.ar/georef/api/v2.0/ubicacion?lat=${la}&lon=${lo}`,{signal:AbortSignal.timeout(6000)})).json()).ubicacion;n=u.municipio?.nombre||u.gobierno_local?.nombre||u.departamento?.nombre||n;pv=u.provincia?.nombre||''}catch(e){}ponCasa({n,pv,la,lo})},()=>{T.textContent='No tengo permiso para ver tu ubicación. Escribí tu ciudad.'},{timeout:10000,maximumAge:6e5})};
+let tc,opcs=[];$('casaQ').oninput=()=>{clearTimeout(tc);const k=$('casaQ').value.trim();if(k.length<3){$('casaR').innerHTML='';return}tc=setTimeout(async()=>{let h;try{const d=await(await fetch(`https://apis.datos.gob.ar/georef/api/v2.0/localidades?nombre=${encodeURIComponent(k)}&max=6`,{signal:AbortSignal.timeout(6000)})).json();opcs=(d.localidades||[]).map(x=>({n:x.nombre,pv:x.provincia?.nombre||'',la:x.centroide.lat,lo:x.centroide.lon}));h=opcs.map((x,i)=>`<button data-ci="${i}">${esc(x.n)}, ${esc(x.pv)}</button>`).join('')||'<p>No encontré esa ciudad.</p>'}catch(e){h='<p>El buscador de ciudades no responde. Probá de nuevo.</p>'}if($('casaQ').value.trim()===k)$('casaR').innerHTML=h},350)};
+$('casaR').onclick=e=>{const b=e.target.closest('[data-ci]');if(b)ponCasa(opcs[b.dataset.ci])};
+$('avisos').onclick=async()=>{aju.avisos=!aju.avisos;guardaAju();if(aju.avisos&&'Notification'in window){try{if(Notification.permission==='default')await Notification.requestPermission();if(Notification.permission==='granted'&&navigator.serviceWorker)await navigator.serviceWorker.register('sw.js')}catch(e){}}};
+async function avisa(l){const t=l.map(c=>c.n).join(', ')+(l.length>1?' están':' está')+' en vivo';$('aviso').textContent=t+'.';try{if('Notification'in window&&Notification.permission==='granted'){const g=await navigator.serviceWorker?.getRegistration();if(g)g.showNotification('Prendido',{body:t,icon:'icono-192.png?v=2',tag:'prendido'})}}catch(e){}}
+pintaAju();
 const reloj=()=>{$('hh').textContent=f(ahoraAR().min)};reloj();setInterval(reloj,15000);
 pinta();vivos();setInterval(vivos,6e5);
 }
