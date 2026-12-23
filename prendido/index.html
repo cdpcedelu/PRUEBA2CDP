@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 00:45 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 01:00 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b3440"><title>Prendido</title>
+<meta name="theme-color" content="#07080a"><title>Prendido</title>
 <meta name="description" content="Streaming, radios y canales argentinos en vivo, en un solo lugar.">
 <link rel="icon" href="icono.svg?v=2" type="image/svg+xml"><link rel="icon" href="favicon-32.png?v=2" sizes="32x32"><link rel="apple-touch-icon" href="apple-180.png?v=4"><link rel="manifest" href="manifest.webmanifest?v=4">
 <meta name="apple-mobile-web-app-title" content="Prendido"><meta name="application-name" content="Prendido">
@@ -162,7 +162,6 @@ h1{white-space:nowrap}h1 svg{height:.86em;width:auto;vertical-align:baseline;mar
 body.tclima{--g1:#e8a33d57;--g2:#2f7fb03d}
 .tclima[data-sky=nube]{--g1:#9fb2c43d;--g2:#5f748833}.tclima[data-sky=lluvia]{--g1:#2f8fc057;--g2:#2a5fa83d}.tclima[data-sky=rayo]{--g1:#8a6be057;--g2:#c25a4a30}.tclima[data-sky=noche]{--g1:#5a6be052;--g2:#2f8fa833}.tclima[data-sky=nochenube]{--g1:#7486b03d;--g2:#46506a33}
 .tclima::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(95% 44% at 50% -4%,var(--g1),transparent 74%),radial-gradient(80% 40% at 100% 78%,var(--g2),transparent 74%),linear-gradient(180deg,#1a1d23,#121418 45%,#0a0b0e)}
-.tclima header{background:#16191f99;border-bottom-color:#ffffff1a}.tclima .abajo{background:#2a2e3699}
 .tclima .aviso{display:none}
 #tiempo{max-width:760px;margin:auto;padding:0 14px 28px;color:#fff;--t2:#ffffffc9;--az:#8fd3ff}
 .hoyC{padding:26px 6px 22px;display:grid;grid-template-columns:1fr auto;align-items:center}.hoyC h2,.hoyC .pie2{grid-column:1/-1}.hoyC>.wi{width:150px;height:150px;margin:0 -8px 0 0}.hoyC h2{margin:0;font-size:24px;font-weight:600;line-height:1.2}
@@ -226,6 +225,12 @@ body.fijo{height:100vh;height:100dvh;min-height:0;padding:0!important;display:fl
 .fijo #cont{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .fijo #suena{left:auto;bottom:auto;transform:none;margin:8px auto}
 @media(max-width:600px){.fijo .abajo{left:auto;right:auto;bottom:auto;margin:6px 6px calc(8px + env(safe-area-inset-bottom,0px))}}
+/* Barras negras traslúcidas, iguales en todas las pestañas y colores */
+body header,body .abajo,body #suena{background:#07080adb;backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1)}
+body header{border-bottom:1px solid #ffffff1f}body .abajo,body #suena{border-color:#ffffff2e;box-shadow:inset 0 1px 0 #ffffff33,0 10px 30px #00000080}
+body header:has(#ajustes:not([hidden])){background:#07080aeb}
+.abajo button[aria-pressed=true]{background:#ffffff33}
+@media (prefers-reduced-transparency:reduce){body header,body .abajo,body #suena{background:#07080a!important}}
 </style></head><body>
 <header><h1 aria-label="Prendido"><svg viewBox="-58 -72 416 372" aria-hidden="true"><path d="M0.0 300.0V0.0H202.4Q231.9 0.0 253.9 12.9Q275.9 25.8 288.1 48.6Q300.3 71.5 300.3 101.7Q300.3 132.5 287.8 155.6Q275.4 178.8 253.2 191.5Q231.1 204.2 201.8 204.2H92.6V300.0ZM92.6 136.6H175.5Q192.9 136.6 201.8 127.8Q210.6 118.9 210.6 102.3Q210.6 90.9 206.7 83.4Q202.8 75.8 195.0 71.9Q187.3 68.0 175.5 68.0H92.6Z" fill="currentColor"/><path d="M-26 92V40C-26 -30 20 -58 150 -58S326 -30 326 40V92" fill="none" stroke="var(--live)" stroke-width="24" stroke-linecap="round"/><rect x="-56" y="58" width="50" height="92" rx="23" fill="var(--live)"/><rect x="306" y="58" width="50" height="92" rx="23" fill="var(--live)"/></svg><span aria-hidden="true">rendido</span></h1><nav aria-label="Vistas"><button data-v="ahora">Ahora</button><button data-v="guia">Guía</button><button data-v="multi">Multipantalla</button><button data-v="radios">Radios</button><button data-v="fav">Favoritos</button><button data-v="clima">Clima</button></nav><button id="clima" hidden></button><span class="reloj" id="hh"></span><button id="aj" aria-expanded="false" aria-controls="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
 <div id="ajustes" hidden><strong>Color de fondo</strong><div class="tonos" id="tonos" role="group" aria-label="Color de fondo"></div>
@@ -439,7 +444,7 @@ $('cerca').onclick=()=>{$('rres').innerHTML='<p class="nada">Buscando tu ubicaci
 addEventListener('resize',()=>{if(vista==='multi')multi()});
 const TONOS=[['petroleo','Petróleo','#0b3440','#19616f'],['azul','Azul','#17246b','#2c49b8'],['ciruela','Ciruela','#421341','#7a2472'],['negro','Negro','#17181c','#30343f']];
 let tono='petroleo';try{tono=localStorage.prendidoTono||tono}catch(e){}
-const pintaTono=()=>{if(!TONOS.some(x=>x[0]===tono))tono='petroleo';document.documentElement.dataset.tono=tono;document.querySelector('meta[name=theme-color]').content=TONOS.find(x=>x[0]===tono)[2];
+const pintaTono=()=>{if(!TONOS.some(x=>x[0]===tono))tono='petroleo';document.documentElement.dataset.tono=tono;document.querySelector('meta[name=theme-color]').content='#07080a';
  $('tonos').innerHTML=TONOS.map(x=>`<button data-tn="${x[0]}" aria-pressed="${x[0]===tono}" style="--t:${x[2]};--t2:${x[3]}">${x[1]}</button>`).join('')};pintaTono();
 $('tonos').onclick=e=>{const b=e.target.closest('[data-tn]');if(b){tono=b.dataset.tn;try{localStorage.prendidoTono=tono}catch(e){}pintaTono()}};
 $('aj').onclick=()=>{const a=$('ajustes').hidden;$('ajustes').hidden=!a;$('aj').setAttribute('aria-expanded',a)};
