@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-22 21:13 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-22 21:20 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b3440"><title>Prendido prueba</title>
+<meta name="theme-color" content="#0b3440"><title>Prendido</title>
+<meta name="description" content="Streaming, radios y canales argentinos en vivo, en un solo lugar.">
+<link rel="icon" href="icono.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-180.png"><link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website"><meta property="og:title" content="Prendido: todo lo que está en vivo, en un solo lugar"><meta property="og:description" content="Streaming, radios y canales argentinos. Mirá varios a la vez y encontrá las radios de tu ciudad."><meta property="og:image" content="https://cdpcedelu.github.io/PRUEBA2CDP/prendido/portada-1200x630.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0b3440;--deep:#072630;--line:#1f5361;--ink:#f1f8f8;--soft:#a9c8ce;--live:#ff5a45}
@@ -78,18 +81,18 @@ header nav button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
 .sig{list-style:none;margin:0;padding:4px 18px}.sig li{display:flex;gap:16px;padding:12px 0;border-top:1px solid var(--line)}.sig span{color:var(--soft);font-variant-numeric:tabular-nums}
 .abajo{display:none}
 @media(max-width:600px){
- body{background:radial-gradient(120% 60% at 100% 0,#19616f,transparent 70%),radial-gradient(110% 55% at 0 100%,#5b3550,transparent 72%),var(--bg);background-attachment:fixed;min-height:100dvh;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
- header{position:sticky;top:0;z-index:6;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 6px;gap:0 16px;background:#0b344099;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border-bottom:1px solid #ffffff1f}
+ body{background:radial-gradient(120% 60% at 100% 0,var(--m1),transparent 70%),radial-gradient(110% 55% at 0 100%,var(--m2),transparent 72%),var(--bg);background-attachment:fixed;min-height:100dvh;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+ header{position:sticky;top:0;z-index:6;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 6px;gap:0 16px;background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border-bottom:1px solid #ffffff1f}
  .fijo header{position:static}
  header nav{display:none}h1{font-size:28px}.hora{flex:1 1 150px;font-size:14px}.hora label{display:none}.hora output{font-size:17px}
  .aviso{background:none;padding:8px 18px 0;font-size:13px}
- .abajo{position:fixed;z-index:8;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:34px;background:#0a2a34a6;backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);border:1px solid #ffffff33;box-shadow:inset 0 1px 0 #ffffff4d,0 10px 30px #0006}
+ .abajo{position:fixed;z-index:8;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:34px;background:color-mix(in srgb,var(--deep) 66%,transparent);backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);border:1px solid #ffffff33;box-shadow:inset 0 1px 0 #ffffff4d,0 10px 30px #0006}
  .fijo .abajo{position:static;margin:16px 12px 0}
  .fijo{padding-bottom:16px!important}
  .abajo button{min-height:58px;border-radius:28px;font-size:13px;font-weight:600;display:grid;justify-items:center;align-content:center;gap:3px;padding:0}
  .abajo button[aria-pressed=true]{background:#ffffff2e;font-weight:800}
  .abajo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
- .canal,.cuadro{background:#072630}
+ .canal,.cuadro{background:var(--deep)}
  #multi{padding:10px 12px 0}.barra button[data-n]{flex:1;min-height:52px;border-radius:26px}.barra p{flex-basis:100%;order:2}
  .cuadro{border-radius:20px}.pie{padding:8px;gap:8px}.pie button{flex:1;min-height:50px;border-radius:25px;background:#ffffff1c}.pie .son{background:var(--live)}
  .control{grid-template-columns:1fr}.control button{min-height:64px;border-radius:20px;padding:10px 18px;font-size:17px}
@@ -106,7 +109,7 @@ header nav button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
 .cor[aria-pressed=true]{color:var(--live)}.cor[aria-pressed=true] svg,#suena .cor[aria-pressed=true] svg{fill:currentColor}
 .tv{width:52px;height:52px;flex:none;display:grid;place-content:center}.gordos .tv{width:100%;height:auto;display:flex;align-items:center;justify-content:center;gap:12px}.tv svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 dialog{border:1px solid #ffffff33;border-radius:28px;background:#0a2a34;color:var(--ink);max-width:440px;width:calc(100% - 32px);padding:24px}dialog::backdrop{background:#021318b8}dialog h2{margin:0 0 8px;font-size:24px}dialog p{margin:0 0 14px}dialog button{width:100%;min-height:56px;border-radius:28px;background:var(--ink);color:var(--deep);font-weight:700}
-#suena{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:16px;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 12px;border-radius:32px;background:#0a2a34b8;border:1px solid #ffffff33;backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);box-shadow:inset 0 1px 0 #ffffff4d}
+#suena{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:16px;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 12px;border-radius:32px;background:color-mix(in srgb,var(--deep) 74%,transparent);border:1px solid #ffffff33;backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);box-shadow:inset 0 1px 0 #ffffff4d}
 #suena div{flex:1;line-height:1.25}#suena div small{display:block;color:var(--soft);font-size:13px}#suena b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #suena .av{width:44px;height:44px;font-size:15px}
 #suena .alto{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--deep);display:grid;place-content:center}
@@ -144,10 +147,20 @@ h2{font-size:20px;margin:22px 0 10px}
 .reloj{margin-left:auto;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 footer{max-width:760px;margin:auto;padding:20px 18px;color:var(--soft);font-size:13px}footer a{color:inherit}
 
+/* Colores de fondo */
+:root{--m1:#19616f;--m2:#5b3550}
+:root[data-tono=azul]{--bg:#17246b;--deep:#0f1849;--line:#33439a;--soft:#c0c8f0;--m1:#2c49b8;--m2:#6a2f7d}
+:root[data-tono=ciruela]{--bg:#421341;--deep:#2c0b2c;--line:#6d2f6b;--soft:#e2bfdf;--m1:#7a2472;--m2:#26306f}
+:root[data-tono=negro]{--bg:#17181c;--deep:#0d0e11;--line:#373a43;--soft:#b9bdc7;--m1:#30343f;--m2:#40282a}
+:root{--live:#ff6a56}
+h1{display:flex;align-items:flex-end}h1 svg{height:1.32em;width:auto;margin-right:.02em}
+.tonos{display:flex}.tonos button{width:40px;height:44px;min-height:44px;display:grid;place-content:center;padding:0}
+.tonos i{width:26px;height:26px;border-radius:50%;background:var(--t);border:2px solid #ffffff80}.tonos [aria-pressed=true] i{border-color:#fff;box-shadow:0 0 0 3px #ffffff59}
+@media(max-width:600px){header{flex-wrap:nowrap!important;gap:0 8px!important;padding-left:14px!important;padding-right:14px!important}.tonos{margin-left:auto}.tonos button{width:34px}.reloj{margin-left:0!important}}
 /* Letra más grande */
 body{font-size:18px}.aviso,.barra p,footer{font-size:16px}.pista button{font-size:17px}.pista small,.canal small,.horas,.lista em,.control small{font-size:15px}.lista b,.nombre{font-size:20px}.lista i,.sub{font-size:17px}.pie button{font-size:17px}
 @media(max-width:600px){
- body{font-size:20px}h1{font-size:34px}.reloj{font-size:26px}
+ body{font-size:20px}h1{font-size:29px}.reloj{font-size:22px}
  .aviso,.barra p{font-size:17px;line-height:1.4}footer{font-size:16px}
  .busca input,.filtros button{font-size:20px}.busca input{height:58px;border-radius:29px}.filtros button{min-height:52px}
  .lista button:not(.cor){min-height:96px;gap:0 14px;padding:10px 6px 10px 16px}
@@ -164,7 +177,11 @@ body{font-size:18px}.aviso,.barra p,footer{font-size:16px}.pista button{font-siz
 }
 @media(max-width:380px){.abajo button{font-size:13px}.mini{width:96px}.lista b{font-size:21px}}
 </style></head><body>
-<header><h1>Prendido</h1><nav aria-label="Vistas"><button data-v="ahora">Ahora</button><button data-v="guia">Guía</button><button data-v="multi">Multipantalla</button><button data-v="radios">Radios</button><button data-v="fav">Favoritos</button></nav><span class="reloj" id="hh"></span></header>
+<header><h1 aria-label="Prendido"><svg viewBox="84 76 344 396" aria-hidden="true"><path d="M150 236a106 106 0 1 1 156 94a106 106 0 0 1-74 10V452a14 14 0 0 1-14 14h-54a14 14 0 0 1-14-14z" fill="#f4cf4b"/>
+<path d="M200 236h112a56 56 0 0 1-112 0z" fill="var(--bg)"/>
+<path d="M118 232a138 138 0 0 1 276 0" fill="none" stroke="#ff5a45" stroke-width="30" stroke-linecap="round"/>
+<rect x="88" y="196" width="60" height="104" rx="28" fill="#ff5a45"/><rect x="364" y="196" width="60" height="104" rx="28" fill="#ff5a45"/>
+<path d="M106 220v44M382 220v44" stroke="#fff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/></svg><span aria-hidden="true">rendido</span></h1><div class="tonos" id="tonos" role="group" aria-label="Color de fondo"></div><nav aria-label="Vistas"><button data-v="ahora">Ahora</button><button data-v="guia">Guía</button><button data-v="multi">Multipantalla</button><button data-v="radios">Radios</button><button data-v="fav">Favoritos</button></nav><span class="reloj" id="hh"></span></header>
 <p class="aviso" id="aviso">Buscando quién está en vivo.</p>
 <section id="ahora"><div class="busca"><input id="q" type="search" placeholder="Buscar canal" aria-label="Buscar canal"></div><div class="filtros" id="chips"></div><ul class="lista" id="lista"></ul></section>
 <section id="canal" hidden></section>
@@ -340,6 +357,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 let t;$('q').oninput=lista;$('zona').oninput=()=>{ciudad=null;clearTimeout(t);t=setTimeout(buscaR,400)};
 $('cerca').onclick=()=>{$('rres').innerHTML='<p class="nada">Buscando tu ubicación.</p>';if(!navigator.geolocation){$('rres').innerHTML='<p class="nada">Este navegador no comparte la ubicación. Escribí tu ciudad.</p>';return}navigator.geolocation.getCurrentPosition(p=>{$('zona').value='';ciudad={la:p.coords.latitude,lo:p.coords.longitude,n:'vos'};buscaR()},()=>{$('rres').innerHTML='<p class="nada">No tengo tu ubicación. Escribí tu ciudad arriba.</p>'},{timeout:10000,maximumAge:6e5})};
 addEventListener('resize',()=>{if(vista==='multi')multi()});
+const TONOS=[['petroleo','Petróleo','#0b3440'],['azul','Azul','#17246b'],['ciruela','Ciruela','#421341'],['negro','Negro','#17181c']];
+let tono='petroleo';try{tono=localStorage.prendidoTono||tono}catch(e){}
+const pintaTono=()=>{if(!TONOS.some(x=>x[0]===tono))tono='petroleo';document.documentElement.dataset.tono=tono;document.querySelector('meta[name=theme-color]').content=TONOS.find(x=>x[0]===tono)[2];
+ $('tonos').innerHTML=TONOS.map(x=>`<button data-tn="${x[0]}" aria-pressed="${x[0]===tono}" aria-label="Fondo ${x[1]}" title="${x[1]}" style="--t:color-mix(in srgb,${x[2]},#fff 14%)"><i></i></button>`).join('')};pintaTono();
+$('tonos').onclick=e=>{const b=e.target.closest('[data-tn]');if(b){tono=b.dataset.tn;try{localStorage.prendidoTono=tono}catch(e){}pintaTono()}};
 const reloj=()=>{$('hh').textContent=f(ahoraAR().min)};reloj();setInterval(reloj,15000);
 pinta();vivos();setInterval(vivos,6e5);
 }
