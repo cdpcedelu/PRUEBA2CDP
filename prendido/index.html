@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-22 21:20 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-22 21:22 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b3440"><title>Prendido</title>
 <meta name="description" content="Streaming, radios y canales argentinos en vivo, en un solo lugar.">
-<link rel="icon" href="icono.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-180.png"><link rel="manifest" href="manifest.webmanifest">
-<meta property="og:type" content="website"><meta property="og:title" content="Prendido: todo lo que está en vivo, en un solo lugar"><meta property="og:description" content="Streaming, radios y canales argentinos. Mirá varios a la vez y encontrá las radios de tu ciudad."><meta property="og:image" content="https://cdpcedelu.github.io/PRUEBA2CDP/prendido/portada-1200x630.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg?v=2" type="image/svg+xml"><link rel="icon" href="favicon-32.png?v=2" sizes="32x32"><link rel="apple-touch-icon" href="apple-180.png?v=2"><link rel="manifest" href="manifest.webmanifest?v=2">
+<meta property="og:type" content="website"><meta property="og:title" content="Prendido: todo lo que está en vivo, en un solo lugar"><meta property="og:description" content="Streaming, radios y canales argentinos. Mirá varios a la vez y encontrá las radios de tu ciudad."><meta property="og:image" content="https://cdpcedelu.github.io/PRUEBA2CDP/prendido/portada-1200x630.png?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0b3440;--deep:#072630;--line:#1f5361;--ink:#f1f8f8;--soft:#a9c8ce;--live:#ff5a45}
@@ -153,7 +153,7 @@ footer{max-width:760px;margin:auto;padding:20px 18px;color:var(--soft);font-size
 :root[data-tono=ciruela]{--bg:#421341;--deep:#2c0b2c;--line:#6d2f6b;--soft:#e2bfdf;--m1:#7a2472;--m2:#26306f}
 :root[data-tono=negro]{--bg:#17181c;--deep:#0d0e11;--line:#373a43;--soft:#b9bdc7;--m1:#30343f;--m2:#40282a}
 :root{--live:#ff6a56}
-h1{display:flex;align-items:flex-end}h1 svg{height:1.32em;width:auto;margin-right:.02em}
+h1{white-space:nowrap}h1 svg{height:.86em;width:auto;vertical-align:baseline;margin-right:-.02em;overflow:visible}
 .tonos{display:flex}.tonos button{width:40px;height:44px;min-height:44px;display:grid;place-content:center;padding:0}
 .tonos i{width:26px;height:26px;border-radius:50%;background:var(--t);border:2px solid #ffffff80}.tonos [aria-pressed=true] i{border-color:#fff;box-shadow:0 0 0 3px #ffffff59}
 @media(max-width:600px){header{flex-wrap:nowrap!important;gap:0 8px!important;padding-left:14px!important;padding-right:14px!important}.tonos{margin-left:auto}.tonos button{width:34px}.reloj{margin-left:0!important}}
@@ -177,11 +177,7 @@ body{font-size:18px}.aviso,.barra p,footer{font-size:16px}.pista button{font-siz
 }
 @media(max-width:380px){.abajo button{font-size:13px}.mini{width:96px}.lista b{font-size:21px}}
 </style></head><body>
-<header><h1 aria-label="Prendido"><svg viewBox="84 76 344 396" aria-hidden="true"><path d="M150 236a106 106 0 1 1 156 94a106 106 0 0 1-74 10V452a14 14 0 0 1-14 14h-54a14 14 0 0 1-14-14z" fill="#f4cf4b"/>
-<path d="M200 236h112a56 56 0 0 1-112 0z" fill="var(--bg)"/>
-<path d="M118 232a138 138 0 0 1 276 0" fill="none" stroke="#ff5a45" stroke-width="30" stroke-linecap="round"/>
-<rect x="88" y="196" width="60" height="104" rx="28" fill="#ff5a45"/><rect x="364" y="196" width="60" height="104" rx="28" fill="#ff5a45"/>
-<path d="M106 220v44M382 220v44" stroke="#fff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/></svg><span aria-hidden="true">rendido</span></h1><div class="tonos" id="tonos" role="group" aria-label="Color de fondo"></div><nav aria-label="Vistas"><button data-v="ahora">Ahora</button><button data-v="guia">Guía</button><button data-v="multi">Multipantalla</button><button data-v="radios">Radios</button><button data-v="fav">Favoritos</button></nav><span class="reloj" id="hh"></span></header>
+<header><h1 aria-label="Prendido"><svg viewBox="-58 -72 416 372" aria-hidden="true"><path d="M0.0 300.0V0.0H202.4Q231.9 0.0 253.9 12.9Q275.9 25.8 288.1 48.6Q300.3 71.5 300.3 101.7Q300.3 132.5 287.8 155.6Q275.4 178.8 253.2 191.5Q231.1 204.2 201.8 204.2H92.6V300.0ZM92.6 136.6H175.5Q192.9 136.6 201.8 127.8Q210.6 118.9 210.6 102.3Q210.6 90.9 206.7 83.4Q202.8 75.8 195.0 71.9Q187.3 68.0 175.5 68.0H92.6Z" fill="currentColor"/><path d="M-26 92V40C-26 -30 20 -58 150 -58S326 -30 326 40V92" fill="none" stroke="var(--live)" stroke-width="24" stroke-linecap="round"/><rect x="-56" y="58" width="50" height="92" rx="23" fill="var(--live)"/><rect x="306" y="58" width="50" height="92" rx="23" fill="var(--live)"/></svg><span aria-hidden="true">rendido</span></h1><div class="tonos" id="tonos" role="group" aria-label="Color de fondo"></div><nav aria-label="Vistas"><button data-v="ahora">Ahora</button><button data-v="guia">Guía</button><button data-v="multi">Multipantalla</button><button data-v="radios">Radios</button><button data-v="fav">Favoritos</button></nav><span class="reloj" id="hh"></span></header>
 <p class="aviso" id="aviso">Buscando quién está en vivo.</p>
 <section id="ahora"><div class="busca"><input id="q" type="search" placeholder="Buscar canal" aria-label="Buscar canal"></div><div class="filtros" id="chips"></div><ul class="lista" id="lista"></ul></section>
 <section id="canal" hidden></section>
