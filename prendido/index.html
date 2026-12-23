@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 01:45 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 02:00 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
@@ -257,8 +257,34 @@ body header{border-radius:34px;margin:12px 12px 0;top:12px;min-height:80px}
 }
 body.fijo header{top:0}body.fijo #cont{margin-top:8px}
 @media(min-width:350px) and (max-width:379px){body header{flex-wrap:nowrap!important;gap:0 7px!important;padding-left:14px!important}body header:has(#ajustes:not([hidden])){flex-wrap:wrap!important}body header h1{font-size:24px!important}#clima{order:0;flex:none;font-size:14px;text-align:right;margin-left:auto;min-height:48px}#clima b{font-size:18px}#clima span{display:block;margin:0}.reloj{font-size:19px!important}#aj{width:40px;order:0}}
+/* Celular acostado y tabletas: encabezado en una sola línea y lugar para la isla del iPhone */
+.co{display:none}
+@media(min-width:601px){
+ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}body.fijo{padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)!important}
+}
+@media(min-width:601px) and (max-width:1180px){
+ .lg{display:none}.co{display:inline}
+ body header{flex-wrap:nowrap;gap:0 14px;padding:0 10px 0 20px}body header:has(#ajustes:not([hidden])){flex-wrap:wrap;padding-top:8px}
+ body header h1{font-size:28px;flex:none}header nav{flex:0 1 auto;flex-wrap:nowrap;background:none;padding:0;gap:2px}header nav button{padding:0 13px;font-size:17px;min-height:44px;border-radius:22px;white-space:nowrap}
+ #clima{flex:none;font-size:14px}#clima b{font-size:19px}.reloj{flex:none;font-size:20px}#aj{flex:none;margin-left:-6px}
+}
+@media(min-width:601px) and (max-height:520px){
+ body header{min-height:54px;margin:6px 8px 0;top:6px;border-radius:27px}body.fijo header{top:0}body.fijo #cont{margin-top:6px}
+ body header h1{font-size:23px}#aj{height:44px;width:44px}#clima{min-height:44px;font-size:13px}#clima b{font-size:17px}.reloj{font-size:18px}
+ header nav button{font-size:16px;padding:0 11px;min-height:42px}
+ #ajustes{max-height:calc(100dvh - 90px)}
+ .aviso{padding:6px 16px;font-size:14px;background:none}
+ #multi{padding:4px 8px 16px}.barra{margin-bottom:8px}.barra button{min-height:40px}.barra p{font-size:14px}.cuadros{gap:8px}
+ .nombre{padding:5px 10px 0;font-size:16px}.pie{padding:2px 4px 4px}.pie button{min-height:42px;font-size:15px;padding:0 9px}
+ .cuadros[style*="--cols:1"] .video,#canal .video{width:min(100%,calc((100dvh - 118px)*16/9));margin:0 auto}
+ .fijo .aviso,.fijo .barra p{display:none}.cuadros:not([style*="--cols:1"]) .video{aspect-ratio:auto;height:min(28vw,max(200px,calc(100dvh - 194px)))}.pie{flex-wrap:nowrap}
+ .cab{padding:0 12px}.cab h2{font-size:20px}#suena{bottom:8px}
+ .hoyC{padding:14px 0 16px!important}.hoyC .tg{font-size:96px!important}
+}
+@media(min-width:601px) and (max-width:900px){body header{gap:0 9px}header nav{flex:none}header nav button{flex:none;padding:0 9px;font-size:15px}body header h1{font-size:23px}}
+@media(min-width:601px) and (max-width:759px){body header{gap:0 8px;padding-left:14px}header nav button{padding:0 8px;font-size:15px}#clima span:last-child:not(:first-child){display:none}body header h1{font-size:21px}}
 </style></head><body>
-<header><h1 aria-label="Prendido"><svg viewBox="-58 -72 416 372" aria-hidden="true"><path d="M0.0 300.0V0.0H202.4Q231.9 0.0 253.9 12.9Q275.9 25.8 288.1 48.6Q300.3 71.5 300.3 101.7Q300.3 132.5 287.8 155.6Q275.4 178.8 253.2 191.5Q231.1 204.2 201.8 204.2H92.6V300.0ZM92.6 136.6H175.5Q192.9 136.6 201.8 127.8Q210.6 118.9 210.6 102.3Q210.6 90.9 206.7 83.4Q202.8 75.8 195.0 71.9Q187.3 68.0 175.5 68.0H92.6Z" fill="currentColor"/><path d="M-26 92V40C-26 -30 20 -58 150 -58S326 -30 326 40V92" fill="none" stroke="var(--live)" stroke-width="24" stroke-linecap="round"/><rect x="-56" y="58" width="50" height="92" rx="23" fill="var(--live)"/><rect x="306" y="58" width="50" height="92" rx="23" fill="var(--live)"/></svg><span aria-hidden="true">rendido</span></h1><nav aria-label="Vistas"><button data-v="ahora">Ahora</button><button data-v="guia">Guía</button><button data-v="multi">Multipantalla</button><button data-v="radios">Radios</button><button data-v="fav">Favoritos</button><button data-v="clima">Clima</button></nav><button id="clima" hidden></button><span class="reloj" id="hh"></span><button id="aj" aria-expanded="false" aria-controls="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
+<header><h1 aria-label="Prendido"><svg viewBox="-58 -72 416 372" aria-hidden="true"><path d="M0.0 300.0V0.0H202.4Q231.9 0.0 253.9 12.9Q275.9 25.8 288.1 48.6Q300.3 71.5 300.3 101.7Q300.3 132.5 287.8 155.6Q275.4 178.8 253.2 191.5Q231.1 204.2 201.8 204.2H92.6V300.0ZM92.6 136.6H175.5Q192.9 136.6 201.8 127.8Q210.6 118.9 210.6 102.3Q210.6 90.9 206.7 83.4Q202.8 75.8 195.0 71.9Q187.3 68.0 175.5 68.0H92.6Z" fill="currentColor"/><path d="M-26 92V40C-26 -30 20 -58 150 -58S326 -30 326 40V92" fill="none" stroke="var(--live)" stroke-width="24" stroke-linecap="round"/><rect x="-56" y="58" width="50" height="92" rx="23" fill="var(--live)"/><rect x="306" y="58" width="50" height="92" rx="23" fill="var(--live)"/></svg><span aria-hidden="true">rendido</span></h1><nav aria-label="Vistas"><button data-v="ahora">Ahora</button><button data-v="guia">Guía</button><button data-v="multi"><span class="lg">Multipantalla</span><span class="co">Multi</span></button><button data-v="radios">Radios</button><button data-v="fav"><span class="lg">Favoritos</span><span class="co">Favs</span></button><button data-v="clima">Clima</button></nav><button id="clima" hidden></button><span class="reloj" id="hh"></span><button id="aj" aria-expanded="false" aria-controls="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
 <div id="ajustes" hidden><strong>Color de fondo</strong><div class="tonos" id="tonos" role="group" aria-label="Color de fondo"></div>
 <strong>Tamaño de letra</strong><div class="opc" id="letras" role="group" aria-label="Tamaño de letra"><button data-l="chica">Chica</button><button data-l="normal">Normal</button><button data-l="grande">Grande</button></div>
 <strong>Tu ciudad</strong><p id="casaT"></p><button class="cerca" id="casaG">Usar mi ubicación</button><div class="busca"><input id="casaQ" type="search" autocomplete="off" placeholder="O escribí tu ciudad" aria-label="Escribí tu ciudad"></div><div id="casaR"></div>
