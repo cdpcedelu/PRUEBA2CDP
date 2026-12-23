@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 00:05 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 00:35 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
@@ -226,6 +226,9 @@ body{font-size:18px}.aviso,.barra p,footer{font-size:16px}.pista button{font-siz
 #tiempo .datos .caja{margin:0}#tiempo h3{display:flex;align-items:center;gap:7px;min-height:30px;margin:0 0 6px;font-size:16px;font-weight:600;color:#ffffffbf}#tiempo h3 .wi{width:21px;height:21px;margin:0;opacity:.75}
 #tiempo .horasC{margin:0 -18px -6px;padding:0 8px 8px}#tiempo .hz .wi{width:36px;height:36px;margin:5px auto 0}#tiempo .dia .wi{width:36px;height:36px}#tiempo .solH .wi{width:30px;height:30px;opacity:.85}
 #tiempo .datos b,#tiempo .llu b{font-weight:400}#tiempo .st b{font-size:46px!important}#tiempo .datos>.caja>b{font-size:38px}#tiempo .fila2 h3{margin:0}
+/* Cielo animado: las tarjetas no desenfocan cuadro a cuadro, para que ande liviano */
+#cielo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.concielo::after{display:none}
+.concielo #tiempo .caja,.concielo #tiempo .div{background:#0a101ca3;border-color:#ffffff26;backdrop-filter:none;-webkit-backdrop-filter:none}.concielo .hoyC{text-shadow:0 1px 14px #0000008c,0 0 3px #00000059}
 /* Barras siempre fijas. Con video, el contenido se desliza entre las dos y nada tapa al reproductor */
 header{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6)}
 body.fijo{height:100vh;height:100dvh;min-height:0;padding:0!important;display:flex;flex-direction:column;overflow:hidden}
@@ -333,13 +336,12 @@ const grillas={"ar.urbana":{"b":[[[1,2,3,4,5],360,540,"De Acá en Más"],[[1,2,3
 "ar.lnmas":{"b":[[[1,2,3,4,5],360,540,"+Mañana"],[[1,2,3,4,5],540,720,"Buen Día Nación"],[[1,2,3,4,5],720,840,"+Noticias"],[[1,2,3,4,5],840,960,"+Data a la Tarde"],[[1,2,3,4,5],960,1070,"+Info a la Tarde"],[[1,2,3,4,5],1070,1110,"Mesa de Periodistas"],[[1,2,3,4,5],1110,1200,"Siempre+"],[[1,2,3,4,5],1200,1260,"Majul a las 20"],[[2],1290,1380,"Una batalla tras otra"],[[2],1380,1440,"El Diario de Leuco"]]},
 "ar.cronica":{"b":[[[1,2,3,4,5],360,480,"La primera"],[[1,2,3,4,5],480,600,"Tiempo real"],[[1,2,3,4,5],600,720,"Segunda mañana"],[[1,2,3,4,5],720,840,"Siempre noticias"],[[1,2,3,4,5],840,960,"Imbatibles"],[[1,2,3,4,5],960,1050,"Último momento"],[[1,2,3,4,5],1050,1140,"Crónica central"],[[1,2,3,4,5],1140,1260,"Duro de callar"],[[1,2,3,4,5],1260,1380,"Tierra de nadie"],[[1,2,3,4,5],1380,1440,"Antes de medianoche"]]},
 "ar.canal26":{"b":[[[1,2,3,4,5],1080,1200,"26 PM"],[[1,2,3,4,5],1200,1320,"La noche"],[[1,2,3,4,5],1320,1350,"26 global"],[[1,2,3,4,5],1350,1365,"France 24"]]},
-"ar.eltrece":{"hasta":"2027-01-03","b":[[[1,2,3,4,5],540,750,"La mañana con Moria"],[[1,2,3,4,5],750,780,"El Zorro"],[[1,2,3,4,5],780,870,"Mediodía Noticias"],[[1,2,3,4,5],870,975,"La cocina rebelde"],[[1,2,3,4,5],975,1095,"Cuestión de peso"],[[1,2,3,4,5],1095,1200,"Ahora caigo"],[[1,2,3,4,5],1200,1260,"Telenoche"],[[1,2,3,4],1260,1365,"Es mi sueño"],[[1,2,3,4],1365,1440,"Otro día perdido"],[[0],840,960,"Almorzando con Juana"]]},
 "ar.america":{"hasta":"2027-01-03","b":[[[1,2,3,4,5],780,900,"Intrusos"],[[1,2,3,4,5],900,990,"El diario de Mariana"],[[1,2,3,4,5],990,1065,"Primicias Ya"],[[1,2,3,4,5],1065,1140,"América noticias"],[[1,2,3,4,5],1140,1200,"Sálvese quien pueda"],[[1,2,3,4,5],1200,1320,"LAM"],[[1,2,3,4,5],1320,1380,"BTV"],[[1,2,3,4,5],1380,1440,"Pasó en América"],[[0],1020,1140,"Infama"],[[0],1140,1200,"Mauro Szeta Presenta"],[[0],1200,1320,"GPS"]]},
 "ar.elnueve":{"hasta":"2027-01-03","b":[[[1,2,3,4,5],420,630,"Telenueve al amanecer"],[[1,2,3,4,5],630,750,"¡Qué mañana!"],[[1,2,3,4,5],1020,1140,"Todo cocinado"],[[1,2,3,4,5],1140,1230,"Telenueve central"],[[1,2,3,4,5],1230,1320,"Bendita"],[[1,2,3,4,5],1320,1380,"Bienvenidos a ganar"]]}};
 const hoy=c=>{const g=grillas[c.id],n=ahoraAR();return g&&(!g.desde||n.fecha>=g.desde)&&(!g.hasta||n.fecha<=g.hasta)?g.b.filter(b=>b[0].includes(n.dia)).map(b=>b.slice(1)).sort((x,y)=>x[0]-y[0]):[]};
 const prog=c=>{const m=ahoraAR().min;return hoy(c).find(p=>p[0]<=m&&m<p[1])};
 const orden=['ar.luzu','ar.olga','ar.urbana','ar.lacasa','ar.azz','ar.blender','ar.gelatina','ar.conVos','ar.mitre','ar.cadena3','ar.la100','ar.futurock','ar.tn','ar.c5n','ar.a24','ar.lnmas','ar.cronica','ar.telefe','ar.america','ar.tvpublica','ar.elonce'];
-const tipo={streaming:'Streaming',radio:'Radio',news:'Noticias',economy:'Noticias',broadcast:'TV',regional:'TV',sports:'TV'},fondo=['ar.senado','ar.diputados'],tipoDe=c=>fondo.includes(c.id)?'TV':tipo[c.category];
+const tipo={streaming:'Streaming',radio:'Radio',news:'Noticias',economy:'Noticias',broadcast:'TV',regional:'TV',sports:'TV'},fondo=['ar.senado','ar.diputados'],noLibre=['ar.eltrece'],tipoDe=c=>noLibre.includes(c.id)?null:fondo.includes(c.id)?'TV':tipo[c.category];
 let canales=[],radios=null,vista='ahora',antes='ahora',abierto=null,filtro='Todos',n=innerWidth<=600?2:4,sel=0,audio=0,tv=[null,null,null,null],fav=[],favR=[],radio=null,estadoR='',ciudad=null,lugar='';
 try{const s=JSON.parse(localStorage.prendidoReal||'{}');if(Array.isArray(s.fav))fav=s.fav;if(Array.isArray(s.favR))favR=s.favR;if(Array.isArray(s.tv))tv=[0,1,2,3].map(i=>s.tv[i]||null)}catch(e){}
 const guarda=()=>{try{localStorage.prendidoReal=JSON.stringify({fav,favR,tv})}catch(e){}};
@@ -448,7 +450,7 @@ function guia(){const px=2.4,m=ahoraAR().min,con=canales.filter(c=>hoy(c).length
 function pinta(){
  for(const v of['guia','multi','radios','canal'])$(v).hidden=vista!==v;$('ahora').hidden=vista!=='ahora'&&vista!=='fav';$('tiempo').hidden=vista!=='clima';$('aviso').hidden=vista==='clima';
  if(vista!=='canal'){suelta(unico);unico=null;$('canal').replaceChildren()}if(vista!=='multi')slots.forEach(s=>s.id&&limpiaSlot(s));
- document.body.classList.toggle('tclima',vista==='clima');document.body.classList.toggle('fijo',vista==='canal'||vista==='multi');document.querySelectorAll('nav [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(vista==='canal'?antes:vista)));acomoda();
+ document.body.classList.toggle('tclima',vista==='clima');if(vista!=='clima')window.prendidoCieloFin?.();document.body.classList.toggle('fijo',vista==='canal'||vista==='multi');document.querySelectorAll('nav [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(vista==='canal'?antes:vista)));acomoda();
  vista==='guia'?guia():vista==='multi'?multi():vista==='radios'?buscaR():vista==='canal'?ficha():vista==='clima'?(pintaTab(),traeClima()):lista()}
 // Barra de abajo: además de tocar, se puede arrastrar el vidrio y soltarlo en una pestaña
 const N=$('abajo'),NB=[...N.querySelectorAll('[data-v]')],lente=x=>N.style.setProperty('--x',x+'px'),acomoda=()=>{const b=NB.find(x=>x.getAttribute('aria-pressed')==='true')||NB[0];N.style.setProperty('--w',b.offsetWidth+'px');lente(b.offsetLeft)};
@@ -539,7 +541,7 @@ function pintaTab(){const T=$('tiempo');if(vista!=='clima')return;
  if(!casa){document.body.dataset.sky='noche';T.innerHTML='<div class="caja" style="margin-top:20px"><p class="gt">¿De qué ciudad querés el clima?</p><p>La elegís una vez y queda guardada. También ordena tus radios.</p><button class="cerca" data-cu="gps">Usar mi ubicación</button><button class="cerca" data-cu="txt">Escribir mi ciudad</button></div>';return}
  if(!cl||clDe!==casa.la+','+casa.lo){T.innerHTML='<p class="nada">Cargando el clima.</p>';return}
  const {ah,hr,ds,fu}=cl,H=ds[0],i0=Math.max(0,hr.time.findIndex(t=>t.slice(0,13)===ah.time?.slice(0,13))),mn=Math.min(...ds.map(x=>x.m)),mx=Math.max(...ds.map(x=>x.M)),an=(mx-mn)||1,dn=(t,i)=>i?new Intl.DateTimeFormat('es-AR',{weekday:'short',day:'numeric',timeZone:'UTC'}).format(new Date(t+'T12:00:00Z')).replace(/[.,]/g,''):'Hoy';
- const mj=fu?.[0].pt?fu[0]:null,to=fu?.map(x=>x.mm),sx=T.querySelector('.horasC')?.scrollLeft||0,ab=T.querySelector('details')?.open;document.body.dataset.sky=tinte(ah.weather_code,ah.is_day);
+ const mj=fu?.[0].pt?fu[0]:null,to=fu?.map(x=>x.mm),sx=T.querySelector('.horasC')?.scrollLeft||0,ab=T.querySelector('details')?.open;document.body.dataset.sky=tinte(ah.weather_code,ah.is_day);window.prendidoCielo?.(ah.weather_code,ah.is_day,ahoraAR().min,H.sa?mi(H.sa):NaN,H.po?mi(H.po):NaN);
  const hoyF=hr.time[i0]?.slice(0,10),prox=v=>{if(!v)return null;const de=f=>hr.time.map((t,i)=>({f:t.slice(0,10),h:+t.slice(11,13),v:v[i]})).filter(x=>x.f===f&&num(x.v)).reduce((m,x)=>!m||x.v>m.v?x:m,null),a=de(hoyF),h=+hr.time[i0].slice(11,13);if(a&&a.h>h)return{...a,c:'Hoy'};const b=de(ds[1]?.f);return b&&{...b,c:'Mañana'}},llega=(x,u='')=>x?`${x.c} llega a ${Math.round(x.v)}${u} a las ${x.h}\u00a0h.`:'',
  uvA=ah.is_day?hr.uv_index?.[i0]:0,uvP=prox(hr.uv_index),stP=prox(hr.apparent_temperature),dT=Math.round(ah.apparent_temperature)-Math.round(ah.temperature_2m),pA=i0>=3?hr.pressure_msl?.[i0-3]:NaN,dP=ah.pressure_msl-pA,
  falta=hr.time.reduce((a,t,i)=>i>=i0&&t.slice(0,10)===hoyF&&num(hr.precipitation[i])?a+hr.precipitation[i]:a,0),HH=hr.time.slice(i0,i0+24).map((t,j)=>({h:j?t.slice(11,13)+' h':'Ahora',c:hr.weather_code[i0+j],d:hr.is_day?.[i0+j]??1,t:hr.temperature_2m[i0+j],p:hr.precipitation_probability[i0+j]||0,q:hr.precipitation[i0+j]||0})),tope=fu?Math.max(5,cl.mm,...to)*1.05:1,pos=x=>(x/tope*100).toFixed(1)+'%',
@@ -585,5 +587,6 @@ pintaAju();traeClima();
 const reloj=()=>{$('hh').textContent=f(ahoraAR().min)};reloj();setInterval(reloj,15000);
 pinta();vivos();setInterval(vivos,6e5);
 }
-</script><script src="medir.js?v=2" defer></script>
+</script><script src="cielo.js?v=1" defer></script>
+<script src="medir.js?v=2" defer></script>
 </body></html>
