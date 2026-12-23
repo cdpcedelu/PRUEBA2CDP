@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 00:35 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 00:50 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
@@ -267,6 +267,7 @@ body.fijo header{top:0}body.fijo #cont{margin-top:8px}
 <strong>Agregar a la pantalla de inicio</strong><p>Prendido queda como una app más, con su ícono. ¿Qué celular tenés?</p><div class="opc dos" id="cel" role="group" aria-label="Qué celular tenés"><button data-cel="android" aria-pressed="false">Android</button><button data-cel="ios" aria-pressed="false">iPhone</button></div><div id="celR" aria-live="polite"></div>
 <strong>Privacidad</strong><p><a class="priv" href="privacidad.html">Privacidad y términos</a></p></div></header>
 <div id="cont">
+<p id="nota" class="tira" role="status" hidden></p>
 <div id="mude" class="tira" hidden><p></p><button data-si>Sí</button><button class="no">No</button></div>
 <div id="acepta" class="tira" hidden><p>Al usar Prendido aceptás la <a href="privacidad.html">política de privacidad y los términos</a>, incluidos los de YouTube.</p><button>Entendido</button></div>
 <p class="aviso" id="aviso" role="status">Buscando quién está en vivo.</p>
@@ -347,7 +348,7 @@ try{const s=JSON.parse(localStorage.prendidoReal||'{}');if(Array.isArray(s.fav))
 const guarda=()=>{try{localStorage.prendidoReal=JSON.stringify({fav,favR,tv})}catch(e){}};
 const C=id=>canales.find(c=>c.id===id);
 const mini=c=>`<img class="mini" loading="lazy" alt="" src="https://i.ytimg.com/vi/${c.v}/mqdefault${c.vivo?'_live':''}.jpg">`;
-const desc=c=>{const p=prog(c);return c.vivo?p?p[2]:'En vivo ahora':c.id==='ar.senado'?'Transmite cuando hay sesión':'Fuera del aire'};
+const desc=c=>{const p=prog(c);return c.vivo?p?p[2]:'En vivo ahora':c.id==='ar.senado'?'Transmite cuando hay sesión':'Vivo sin confirmar'};
 const cor=(k,si,nom)=>`<button class="cor" data-h="${esc(k)}" aria-pressed="${si}" aria-label="${si?'Quitar de favoritos':'Guardar en favoritos'}: ${esc(nom)}"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg></button>`;
 const filaC=c=>`<li class="radio" style="--c:${c.c}"><button class="ir ${c.vivo?'on':''}" data-c="${c.id}">${mini(c)}<span><b>${esc(c.n)}</b><i>${esc(desc(c))}</i></span><em>${c.vivo?'En vivo':c.t}</em></button>${cor(c.id,fav.includes(c.id),c.n)}</li>`;
 
@@ -355,7 +356,8 @@ const filaC=c=>`<li class="radio" style="--c:${c.c}"><button class="ir ${c.vivo?
 async function vivos(){
  try{const r=await fetch('https://raw.githubusercontent.com/simpleproducts/live-channels/main/docs/countries/AR.json',{cache:'no-cache'});if(!r.ok)throw 0;const d=await r.json();
   const l=d.channels.filter(c=>tipoDe(c)&&/^[\w-]{11}$/.test(c.youtubeVideoId||'')&&c.embeddable!==false).map((c,i)=>({id:c.id,n:c.name,t:tipoDe(c),v:c.youtubeVideoId,ch:c.youtubeChannelId,vivo:!!c.live,c:PAL[i%PAL.length]}));
-  const k=c=>{const i=orden.indexOf(c.id);return fondo.includes(c.id)?200+fondo.indexOf(c.id):i<0?99:i};l.sort((a,b)=>k(a)-k(b));const antesV=new Map(canales.map(c=>[c.id,c.vivo]));canales=l;const nuevos=l.filter(c=>c.vivo&&antesV.get(c.id)===false&&fav.includes(c.id));
+  const k=c=>{const i=orden.indexOf(c.id);return fondo.includes(c.id)?200+fondo.indexOf(c.id):i<0?99:i};l.sort((a,b)=>k(a)-k(b));l.forEach(c=>{if(recien(c)||c.id==='ar.elnueve'&&c.v==='yGLVhAklLyM')c.vivo=true}); // El Nueve transmite de corrido en ese video
+  const antesV=new Map(canales.map(c=>[c.id,c.vivo]));canales=l.filter(seVe);const nuevos=l.filter(c=>c.vivo&&antesV.get(c.id)===false&&fav.includes(c.id));
   $('aviso').textContent=`${l.filter(c=>c.vivo).length} señales en vivo. El estado se actualiza cada hora, así que alguna puede haber cortado.`;
   if(!tv.some(Boolean))l.filter(c=>c.vivo).slice(0,4).forEach((c,i)=>tv[i]=c.id);
   if(aju.avisos&&nuevos.length)avisa(nuevos);if(vista!=='canal'&&vista!=='multi'&&vista!=='clima')pinta();else if(vista==='multi'&&!slots.some(x=>x.o))multi();
@@ -367,17 +369,26 @@ const enlace=c=>c.vivo?`https://www.youtube.com/watch?v=${c.v}`:`https://www.you
 async function reproduce(caja,c,{auto,mudo}){
  const d=document.createElement('div');caja.replaceChildren(d);const o={c,p:null,muerto:false};
  await YTapi();if(o.muerto||!d.isConnected)return o;
- o.p=new YT.Player(d,{videoId:c.v,playerVars:{autoplay:auto?1:0,playsinline:1,rel:0,origin:location.origin},events:{
+ const arma=d=>o.p=new YT.Player(d,{videoId:c.v,playerVars:{autoplay:auto?1:0,playsinline:1,rel:0,origin:location.origin},events:{
   onReady:e=>{if(mudo())e.target.mute()},
-  onStateChange:e=>{if(e.data===1&&!mudo())cortaRadio()},
-  onError:()=>{caja.innerHTML=`<div class="falla"><p>${esc(c.n)} no deja ver este video acá.</p><a href="${enlace(c)}" target="_blank" rel="noopener">Ver en YouTube</a></div>`}}});
+  onStateChange:e=>{if(e.data===1){if(!mudo())cortaRadio();if(!c.vivo)miraVivo(o,c)}},
+  onError:e=>{if([100,101,150].includes(e.data))return saca(c);caja.innerHTML=`<div class="falla"><p>No pude abrir ${esc(c.n)}. Puede ser la conexión.</p><button class="cerca">Probar de nuevo</button></div>`;caja.querySelector('button').onclick=ev=>{ev.stopPropagation();const n=document.createElement('div');caja.replaceChildren(n);arma(n)}}}});arma(d);
  return o}
+// Canales que el dueño no deja ver fuera de YouTube: se ocultan solos. Si el canal publica otro video, vuelven a aparecer.
+let noAca={'ar.canal13sj':'wlJfVfoqfaA'};try{Object.assign(noAca,JSON.parse(localStorage.prendidoNoAca||'{}'))}catch(e){}
+const seVe=c=>noAca[c.id]!==c.v,cartel=t=>{const m=$('nota');m.textContent=t;m.hidden=false;clearTimeout(cartel.t);cartel.t=setTimeout(()=>m.hidden=true,6000)};
+function saca(c){noAca[c.id]=c.v;try{localStorage.prendidoNoAca=JSON.stringify(noAca)}catch(e){}canales=canales.filter(x=>x.id!==c.id);const i=tv.indexOf(c.id);if(i>=0)tv[i]=null;guarda();cartel(`${c.n} no se puede ver dentro de Prendido, así que lo saqué de la lista.`);if(vista==='canal'&&abierto===c.id){abierto=null;ve(antes)}else pinta()}
+// La lista de vivos se actualiza cada hora y a veces se equivoca. En un vivo la duración crece mientras se mira; en una grabación, no.
+function miraVivo(o,c){if(o.mira)return;o.mira=true;const v=o.p,d0=v.getDuration?.()||0;if(v.getVideoData?.()?.isLive===true)return enVivo(c);setTimeout(()=>{if(o.muerto||c.vivo)return;const d=v.getDuration?.()||0;if(v.getVideoData?.()?.isLive===true||d0>0&&d-d0>=5)enVivo(c)},15000)}
+let vistos={};try{vistos=JSON.parse(localStorage.prendidoVivos||'{}')||{}}catch(e){}
+const recien=c=>vistos[c.id]?.v===c.v&&Date.now()-vistos[c.id].t<36e5*3;
+function enVivo(c){c.vivo=true;vistos[c.id]={v:c.v,t:Date.now()};try{localStorage.prendidoVivos=JSON.stringify(vistos)}catch(e){}if(vista==='canal'&&abierto===c.id){const x=$('canal').querySelector('.dato');x.querySelector('strong').textContent=desc(c);x.querySelector('p').textContent=prog(c)?'En vivo':c.t}}
 const suelta=o=>{if(o){o.muerto=true;try{o.p?.destroy()}catch(e){}}};
 let unico=null;
 function ficha(){
  const c=C(abierto);if(!c)return;
  $('canal').style.setProperty('--c',c.c);
- $('canal').innerHTML=`<div class="cab"><button data-x="volver">Volver</button><h2>${esc(c.n)}</h2></div><div class="video"></div><div class="dato"><strong>${esc(desc(c))}</strong><p>${c.vivo?(prog(c)?'En vivo':c.t):'Lo último que transmitió'}</p></div><div class="gordos"><button class="pri" data-x="sumar">Sumar a multipantalla</button><a href="${enlace(c)}" target="_blank" rel="noopener">Ver en la tele desde YouTube</a><button data-x="fav"></button></div>`;
+ $('canal').innerHTML=`<div class="cab"><button data-x="volver">Volver</button><h2>${esc(c.n)}</h2></div><div class="video"></div><div class="dato"><strong>${esc(desc(c))}</strong><p>${c.vivo?(prog(c)?'En vivo':c.t):'La lista no lo muestra en vivo. Puede ser una repetición.'}</p></div><div class="gordos"><button class="pri" data-x="sumar">Sumar a multipantalla</button><a href="${enlace(c)}" target="_blank" rel="noopener">Ver en la tele desde YouTube</a><button data-x="fav"></button></div>`;
  botonFav();cortaRadio();suelta(unico);const caja=$('canal').querySelector('.video');reproduce(caja,c,{auto:true,mudo:()=>false}).then(o=>{if(vista==='canal'&&abierto===c.id)unico=o;else suelta(o)});
 }
 const botonFav=()=>{const b=$('canal').querySelector('[data-x=fav]');if(b)b.textContent=fav.includes(abierto)?'Quitar de favoritos':'Guardar en favoritos'};
