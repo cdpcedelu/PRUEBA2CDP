@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 00:35 ARG -->
+<!-- Prendido (nombre provisorio) · versión de prueba con señales reales · 2026-12-23 00:50 ARG -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
@@ -310,6 +310,13 @@ body.fijo header{top:0}body.fijo #cont{margin-top:8px}
  #multi .cuadros[data-n="2"] .video{aspect-ratio:auto;height:max(200px,min(calc((100cqw - 24px)*.28125),calc(100cqh - 92px)))}
  @container (max-height:291px){#multi .barra{order:1;margin:10px 0 0}#multi h2,#multi .control{order:2}#multi .cuadros[data-n="2"] .video{height:max(200px,min(calc((100cqw - 24px)*.28125),calc(100cqh - 50px)))}}
 }
+/* Agrandar: el video ocupa toda la pantalla. El botón va en una franja al costado, nunca sobre el reproductor. Con el celular parado se gira */
+body.llena{background:#000!important}.llena header,.llena .abajo,.llena #suena,.llena .tira{display:none!important}
+.llena #cont{container-type:normal!important;margin:0!important;overflow:hidden}.llena #multi>:not(.cuadros),.llena .cuadro:not(.full){display:none!important}
+.cuadro.full{position:fixed;z-index:20;left:0;top:0;width:100vw;width:100dvw;height:100vh;height:100dvh;display:flex;background:#000;border-radius:0;outline:0;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+#multi .cuadros .cuadro.full .video{flex:1;min-width:0;width:auto;height:100%;aspect-ratio:auto;margin:0;background:#000}
+#multi .full .ren{flex:none;width:68px;height:100%;padding:0;justify-content:center;background:#000}#multi .full :is(.nombre,.pie button:not([data-g])){display:none}#multi .full .pie button{width:62px;height:62px;font-size:13px}
+@media(orientation:portrait) and (max-width:600px){.cuadro.full{left:100vw;left:100dvw;width:100vh;width:100dvh;height:100vw;height:100dvw;transform:rotate(90deg);transform-origin:0 0;padding-left:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-bottom,0px)}}
 </style></head><body>
 <header><h1 aria-label="Prendido"><svg viewBox="-58 -72 416 372" aria-hidden="true"><path d="M0.0 300.0V0.0H202.4Q231.9 0.0 253.9 12.9Q275.9 25.8 288.1 48.6Q300.3 71.5 300.3 101.7Q300.3 132.5 287.8 155.6Q275.4 178.8 253.2 191.5Q231.1 204.2 201.8 204.2H92.6V300.0ZM92.6 136.6H175.5Q192.9 136.6 201.8 127.8Q210.6 118.9 210.6 102.3Q210.6 90.9 206.7 83.4Q202.8 75.8 195.0 71.9Q187.3 68.0 175.5 68.0H92.6Z" fill="currentColor"/><path d="M-26 92V40C-26 -30 20 -58 150 -58S326 -30 326 40V92" fill="none" stroke="var(--live)" stroke-width="24" stroke-linecap="round"/><rect x="-56" y="58" width="50" height="92" rx="23" fill="var(--live)"/><rect x="306" y="58" width="50" height="92" rx="23" fill="var(--live)"/></svg><span aria-hidden="true">rendido</span></h1><nav aria-label="Vistas"><button data-v="ahora">Ahora</button><button data-v="guia">Guía</button><button data-v="multi"><span class="lg">Multipantalla</span><span class="co">Multi</span></button><button data-v="radios">Radios</button><button data-v="fav"><span class="lg">Favoritos</span><span class="co">Favs</span></button><button data-v="clima">Clima</button></nav><button id="clima" hidden></button><span class="reloj" id="hh"></span><button id="aj" aria-expanded="false" aria-controls="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
 <div id="ajustes" hidden><strong>Color de fondo</strong><div class="tonos" id="tonos" role="group" aria-label="Color de fondo"></div>
@@ -447,16 +454,23 @@ function ficha(){
 }
 const botonFav=()=>{const b=$('canal').querySelector('[data-x=fav]');if(b)b.textContent=fav.includes(abierto)?'Quitar de favoritos':'Guardar en favoritos'};
 // ---------- multipantalla: cada cuadro se toca solo si cambia su canal ----------
+// Pantalla completa sin recargar el video. En iPhone la web no puede pedirla al sistema, así que ocupa todo el alto y ancho disponibles
+let grande=-1;
+function agranda(i){if(i===grande)return;const sale=i<0;grande=i;document.body.classList.toggle('llena',!sale);slots.forEach((s,j)=>{s.e.classList.toggle('full',j===i);if(j!==i&&s.o)try{if(!sale){s.andaba=s.o.p?.getPlayerState?.()===1;s.o.p?.pauseVideo?.()}else if(s.andaba){s.andaba=false;s.o.p?.playVideo?.()}}catch(e){}});
+ const d=document;try{if(sale){if(d.fullscreenElement)d.exitFullscreen()?.catch?.(()=>{})}else d.documentElement.requestFullscreen?.({navigationUI:'hide'})?.then?.(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})}catch(e){}}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&grande>=0){agranda(-1);if(vista==='multi')multi()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&grande>=0){agranda(-1);multi()}});
 const ICM={Sonando:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4"/>',Escuchar:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M4 3.5l16 17"/>',Agrandar:'<path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/>',Achicar:'<path d="M20 10h-6V4M14 10l6-6M4 14h6v6M10 14l-6 6"/>',Cambiar:'<path d="M4 8.5h15M15.5 5l3.5 3.5L15.5 12M20 15.5H5M8.5 12L5 15.5 8.5 19"/>'};
 const boton=(b,t)=>{if(b.title===t)return;b.title=t;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICM[t]}</svg><span>${t}</span>`};
 const slots=[0,1,2,3].map(i=>{const e=document.createElement('div');e.className='cuadro';e.innerHTML=`<div class="video"></div><div class="ren"><p class="nombre"></p><div class="pie"><button data-a="${i}"></button><button data-g="${i}"></button><button data-s="${i}"></button></div></div>`;$('cuadros').append(e);boton(e.querySelector('[data-s]'),'Cambiar');return{e,id:null,o:null}});
 function limpiaSlot(s){suelta(s.o);s.o=null;s.id=null;s.e.querySelector('.video').replaceChildren()}
 function multi(){
+ if(grande>=0&&!C(tv[grande]))agranda(-1);
  const max=innerWidth<=600?2:4;$('cuatro').hidden=max<4;n=Math.min(n,max);sel=Math.min(sel,n-1);if(audio>=n)audio=0;
  $('barra').querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));$('cuadros').style.setProperty('--cols',n===1?1:2);$('cuadros').dataset.n=n;
  slots.forEach((s,i)=>{const c=C(tv[i]);s.e.hidden=i>=n;if(i>=n){if(s.id)limpiaSlot(s);return}
   s.e.classList.toggle('sel',i===audio&&!!c);s.e.querySelector('.nombre').textContent=c?c.n:'Sin canal';
-  const a=s.e.querySelector('[data-a]');boton(a,i===audio?'Sonando':'Escuchar');a.classList.toggle('son',i===audio);boton(s.e.querySelector('[data-g]'),n===1?'Achicar':'Agrandar');
+  const a=s.e.querySelector('[data-a]');boton(a,i===audio?'Sonando':'Escuchar');a.classList.toggle('son',i===audio);boton(s.e.querySelector('[data-g]'),i===grande?'Achicar':'Agrandar');
   if(s.id!==(c?.id||null)){limpiaSlot(s);if(c){s.id=c.id;reproduce(s.e.querySelector('.video'),c,{auto:i===0&&!slots.some(x=>x.o),mudo:()=>audio!==i}).then(o=>{if(s.id===c.id&&vista==='multi')s.o=o;else suelta(o)})}}
   else if(s.o?.p?.mute)i===audio?s.o.p.unMute():s.o.p.mute()});
  slots.forEach((s,i)=>{const v=s.e.querySelector('.video');if(i<n&&!C(tv[i])&&!v.firstChild)v.innerHTML=`<button class="elige" data-s="${i}">Elegir canal</button>`});
@@ -544,7 +558,7 @@ N.addEventListener('pointermove',e=>{if(!dedo||e.pointerId!==dedo.id)return;
  const b=NB.reduce((m,y)=>Math.abs(y.offsetLeft-x)<Math.abs(m.offsetLeft-x)?y:m);if(b!==dedo.b){if(dedo.b)try{navigator.vibrate?.(8)}catch(_){}dedo.b=b;NB.forEach(y=>y.classList.toggle('sobre',y===b))}});
 N.addEventListener('pointerup',e=>{if(!dedo||e.pointerId!==dedo.id)return;const b=dedo.va&&dedo.b;suelta2();if(!b)return;const lejos=e.clientY<N.getBoundingClientRect().top-90;if(lejos)acomoda();else{lente(b.offsetLeft);b.click()}});
 N.addEventListener('pointercancel',()=>{suelta2();acomoda()});addEventListener('resize',acomoda);document.fonts?.ready.then(acomoda);
-const ve=v=>{if(v==='canal'&&vista!=='canal')antes=vista;vista=v;pinta();scrollTo(0,0);$('cont').scrollTop=0};
+const ve=v=>{if(grande>=0)agranda(-1);if(v==='canal'&&vista!=='canal')antes=vista;vista=v;pinta();scrollTo(0,0);$('cont').scrollTop=0};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.v)ve(d.v);else if(d.f){filtro=d.f;lista()}
  else if(d.h){if(d.h.startsWith('r:')){const id=d.h.slice(2),x=favR.find(y=>y.id===id);favR=x?favR.filter(y=>y.id!==id):[...favR,radio?.id===id?radio:radios.find(y=>y.id===id)];barraR()}else fav=fav.includes(d.h)?fav.filter(y=>y!==d.h):[...fav,d.h];
@@ -556,7 +570,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.n){n=+d.n;multi()}
  else if(d.a){sel=audio=+d.a;cortaRadio();multi()}
  else if(d.s){sel=+d.s;multi();$('para').scrollIntoView({behavior:'smooth'})}
- else if(d.g){if(n===1)n=innerWidth<=600?2:4;else{const i=+d.g;if(i){[tv[0],tv[i]]=[tv[i],tv[0]];guarda()}n=1;sel=audio=0}multi()}
+ else if(d.g){const i=+d.g;if(grande===i)agranda(-1);else{sel=audio=i;cortaRadio();agranda(i)}multi()}
  else if(d.x==='volver')ve(antes);else if(d.x==='sumar'){pone(abierto);ve('multi')}
  else if(d.x==='fav'){fav=fav.includes(abierto)?fav.filter(y=>y!==abierto):[...fav,abierto];guarda();botonFav()}});
 let t;$('q').oninput=lista;$('zona').oninput=()=>{ciudad=null;clearTimeout(t);t=setTimeout(buscaR,400)};
